@@ -246,3 +246,9 @@ nav a.on{color:var(--accent)}
 #other .card:nth-child(even) .ic img{animation-delay:-1.6s}
 @keyframes wiggle{0%,100%{transform:perspective(500px) rotateY(-18deg) rotateZ(-3deg)}50%{transform:perspective(500px) rotateY(18deg) rotateZ(3deg)}}
 @media(prefers-reduced-motion:reduce){#other .card .ic img{animation:none}}
+
+/* Stitch lines on page banners and FAQ */
+.sv-top,.ab-top,#faq{position:relative}
+.sv-top::before,.sv-top::after,.ab-top::before,.ab-top::after,#faq::before{content:"";position:absolute;left:0;right:0;height:4px;background:url(../images/brand/stitch.png) left center/106px 4px repeat-x;pointer-events:none}
+.sv-top::before,.ab-top::before,#faq::before{top:10px}
+.sv-top::after,.ab-top::after{bottom:10px}
