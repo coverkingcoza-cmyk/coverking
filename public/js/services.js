@@ -1,17 +1,17 @@
 /* Add photos per service: images:['images/gallery/seat1.jpg','images/gallery/seat2.jpg'] */
 var S={
-'seat-covers':{i:'💺',t:'Seat Covers',d:'Custom fitted to your exact vehicle, in premium canvas.',f:['Made for all makes and models','Oil, dust and water resistant','Machine washable','Variety of colours'],images:[]},
+'seat-covers':{i:'💺',t:'Seat Covers',d:'Custom fitted to your exact vehicle, in premium canvas.',f:['Made for all makes and models','Oil, dust and water resistant','Machine washable','Variety of colours'],images:['images/gallery/slide-03.jpg']},
 'dash-covers':{i:'🚗',t:'Dash Covers',d:'Protect your dashboard from sun damage and cracking.',f:['Custom fit','Sun and UV protection','Easy to clean'],images:[]},
 'transmission-covers':{i:'⚙️',t:'Transmission Covers',d:'Neat, durable and easy to clean.',f:['Fitted to your vehicle','Hard wearing canvas','Colours to match'],images:[]},
 'centre-consoles':{i:'🛋️',t:'Centre Consoles',d:'Made to match your interior.',f:['Custom made','Added comfort and storage','Variety of colours'],images:[]},
 'cushions':{i:'🪑',t:'Cushions',d:'Extra comfort for long trips.',f:['Durable canvas','Washable','Made to size'],images:[]},
 'spare-wheel-covers':{i:'🛞',t:'Spare Wheel Covers',d:'Keep your spare wheel clean and protected.',f:['Waterproof','Dust resistant','Fits all wheel sizes'],images:[]},
-'outdoor-blinds':{i:'🌤️',t:'Outdoor Blinds',d:'Shade and weather protection for your outdoor spaces.',f:['Made to measure','Waterproof canvas','Long lasting'],images:[]},
-'cooler-boxes':{i:'🧊',t:'Custom Cooler Boxes',d:'Custom cooler boxes built for the road and the bush.',f:['Made to your size','Tough canvas finish','Colour options'],images:[]},
+'outdoor-blinds':{i:'🌤️',t:'Outdoor Blinds',d:'Shade and weather protection for your outdoor spaces.',f:['Made to measure','Waterproof canvas','Long lasting'],images:['images/gallery/slide-04.jpg','images/gallery/slide-07.jpg']},
+'cooler-boxes':{i:'🧊',t:'Custom Cooler Boxes',d:'Custom cooler boxes built for the road and the bush.',f:['Made to your size','Tough canvas finish','Colour options'],images:['images/gallery/slide-06.jpg']},
 'bike-bags':{i:'🏍️',t:'Motorbike Bags',d:'Rugged bags for motorbike adventures.',f:['Waterproof','Dust resistant','Made for your bike'],images:[]},
 'campaign-bags':{i:'🎒',t:'Campaign Bags',d:'Branded and custom canvas bags for businesses and events.',f:['Custom sizes','Branding available','Bulk orders'],images:[]},
 'cattle-rail-cushions':{i:'🐄',t:'Cattle Rail Cushions',d:'Comfortable, hard wearing cushions for cattle rails.',f:['Weather resistant','Custom made','Easy to fit'],images:[]},
-'canvas-canopies':{i:'⛺',t:'Canvas Canopies',d:'Custom canvas canopies built for South African conditions.',f:['Made to measure','Waterproof','Heavy duty'],images:[]}
+'canvas-canopies':{i:'⛺',t:'Canvas Canopies',d:'Custom canvas canopies built for South African conditions.',f:['Made to measure','Waterproof','Heavy duty'],images:['images/gallery/slide-01.jpg','images/gallery/slide-02.jpg']}
 };
 document.getElementById('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi Cover King, I would like some information.');
 var dlg=document.getElementById('svc'),view=document.getElementById('view'),cur;
