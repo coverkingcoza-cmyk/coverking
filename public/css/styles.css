@@ -251,3 +251,14 @@ nav a.on{color:var(--accent)}
 .sv-top::before,.sv-top::after,.ab-top::before,.ab-top::after{content:"";position:absolute;left:0;right:0;height:4px;background:url(../images/brand/stitch.png) left center/106px 4px repeat-x;pointer-events:none}
 .sv-top::before,.ab-top::before{top:10px}
 .sv-top::after,.ab-top::after{bottom:10px}
+
+/* Delivery page */
+.dl .card b{font-size:2.2rem}
+.dl .card h3{margin:8px 0}
+.dl-steps{list-style:none;counter-reset:s;max-width:640px;margin:32px auto 0;padding:0}
+.dl-steps li{counter-increment:s;position:relative;padding:0 0 26px 60px}
+.dl-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.dl-steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:46px;bottom:6px;border-left:2px dashed var(--accent)}
+.dl-steps b,.dl-steps span{display:block}
+.dl-cta{text-align:center;margin-top:28px}
+footer a{color:inherit}
