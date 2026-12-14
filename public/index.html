@@ -9,7 +9,7 @@
 <body>
 <header><div class="wrap">
 <a href="#top" class="logo" role="img" aria-label="Cover King"></a>
-<nav><a class="l" href="#top">Home</a><a class="l" href="#our-services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a class="l" href="#delivery">Delivery</a><a class="btn" href="#contact-us" style="padding:8px 18px">Contact Us</a></nav>
+<nav><a class="l" href="#top">Home</a><a class="l" href="#our-services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a class="l" href="#delivery">Delivery</a><a class="l" href="#contact-us">Contact Us</a><a class="btn" href="#contact-us" data-enquiry style="padding:8px 18px">Get A Quote</a></nav>
 </div></header>
 
 <main id="home">
@@ -20,7 +20,7 @@
 <small>WE DELIVER NATIONWIDE <img class="flag" src="icons/flag-za.png" alt="South African flag" width="22" height="22"></small>
 <h1>Protect Your Seat<br>With Custom Covers</h1>
 <p>We make and fit customised seat covers and dashboard covers for all makes and models, 4x4 bakkies, trucks and motorbikes.</p>
-<a class="btn" href="#contact-us">Get A Quote</a><a class="btn ghost" href="#our-services">View Services</a>
+<a class="btn" href="#contact-us" data-enquiry>Get A Quote</a><a class="btn ghost" href="#our-services">View Services</a>
 </div></div>
 <div class="strip">Premium canvas · Oil &amp; dust resistant · Waterproof · Machine washable</div>
 
@@ -141,7 +141,7 @@
 <div>
 <h2>Send Us A Message</h2>
 <p style="color:var(--mute)">Fill in your details and we’ll reply on WhatsApp.</p>
-<form class="ct-form" id="ct-form"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" required autocomplete="tel"></label><label>Email address<input name="e" type="email" autocomplete="email"></label><label>Vehicle make, model and year (if relevant)<input name="v"></label><label>How can we help?<textarea name="m" rows="4" required></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least 40%</b>.</span></label><button class="btn" type="submit">Send via WhatsApp</button></form>
+<form class="ct-form" id="ct-form"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" required autocomplete="tel"></label><label>Email address<input name="e" type="email" autocomplete="email"></label><label>Vehicle make, model and year (if relevant)<input name="v"></label><label>How can we help?<textarea name="m" rows="4" required></textarea></label><div id="ct-pb"></div><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least 40%</b>.</span></label><button class="btn" type="submit">Send via WhatsApp</button><div class="msg" id="ct-ok" role="status" hidden></div></form>
 </div>
 <div>
 <h2>Find Us</h2>
@@ -172,7 +172,7 @@
 <section style="text-align:center"><div class="wrap">
 <h2>Ready For A Quote?</h2>
 <p class="sub">Tell us your vehicle and we’ll send you a quote.</p>
-<a class="btn" href="#contact-us">Get A Quote</a> <a class="btn ghost" href="#top">Back To Home</a>
+<a class="btn" href="#contact-us" data-enquiry>Get A Quote</a> <a class="btn ghost" href="#top">Back To Home</a>
 </div></section>
 </main>
 <main id="delivery-page" hidden>
@@ -201,15 +201,16 @@
 <details><summary>How much does delivery cost?</summary><p>It depends on your town and the size of your order. We confirm the cost before you order.</p></details>
 <details><summary>How long will it take?</summary><p>Every item is made to order, so timing depends on the product. We give you an expected date with your quote.</p></details>
 <details><summary>What should I check when it arrives?</summary><p>Check the parcel and contents straight away, and contact us if anything is damaged or not what you ordered.</p></details>
-<div class="dl-cta"><a class="btn" href="#contact-us">Get A Quote</a></div>
+<div class="dl-cta"><a class="btn" href="#contact-us" data-enquiry>Get A Quote</a></div>
 </div></section>
 </main>
-<footer>© 2026 <b>Cover King</b>. All rights reserved. · <a href="#delivery">Delivery</a></footer>
+<footer>© 2026 <b>Cover King</b>. All rights reserved. · <a href="#delivery">Delivery</a> · <a href="#contact-us">Contact Us</a></footer>
 <a class="wa-float" id="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><img src="icons/whatsapp.webp" alt=""></a>
 <dialog id="svc" aria-label="Service details"><button class="x" aria-label="Close">×</button><div class="dlg" id="view"></div></dialog>
 <script src="js/config.js"></script>
 <script src="js/effects.js"></script>
 <script src="js/services.js"></script>
+<script src="js/enquiry.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/slideshow.js"></script>
 <script src="js/contact.js"></script>
