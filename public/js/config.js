@@ -1,16 +1,16 @@
 /* Your settings: edit this file */
 /* ===== EDIT ME ===== */
 var QUOTE_ENDPOINT=''; // paste your form/mail handler URL here when the domain mail is ready (receives name, phone, email, details + photo files as multipart form data)
-var WHATSAPP='27000000000'; // your WhatsApp number, international format, no + or spaces
+var WHATSAPP='27849876840'; // your WhatsApp number, international format, no + or spaces
 
 /* EDIT ME: fill in your real details and social links (leave '' until ready) */
 var CONTACT={
- phone:'',            /* e.g. '+27 12 345 6789' */
- whatsapp:'',         /* shown as text; the WhatsApp button uses WHATSAPP above */
- email:'',            /* e.g. 'info@coverking.co.za' */
- address:'',          /* e.g. '12 Main Road, Town, Province' */
+ phone:'+27 84 987 6840',            /* e.g. '+27 12 345 6789' */
+ whatsapp:'+27 84 987 6840',         /* shown as text; the WhatsApp button uses WHATSAPP above */
+ email:'bow@coverking.co.za',            /* e.g. 'info@coverking.co.za' */
+ address:'14225 Namhlanje St, Palm Ridge, Katlehong, 1488, South Africa',          /* e.g. '12 Main Road, Town, Province' */
  mapEmbed:'',         /* Google Maps embed URL (Share > Embed a map > copy the src) */
- hours:[['Mon – Fri',''],['Saturday',''],['Sun / Public hols','']]
+ hours:[['Mon–Thu','07:00–16:00'],['Friday','07:00–15:00'],['Saturday','Closed'],['Sunday','Closed']]
 };
 var SOCIAL=[
  ['Facebook','f',''],['Instagram','◎',''],['TikTok','♪',''],['WhatsApp','✆','https://wa.me/'+WHATSAPP],['YouTube','▶',''],['X','𝕏','']
