@@ -314,3 +314,9 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
 .gl-item button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .25s}
 .gl-item button:hover img,.gl-item button:focus-visible img{transform:scale(1.07)}
 .gl-full{display:block;max-width:100%;max-height:68vh;width:auto;margin:0 auto}
+
+/* About page: dash cover feature image, centred under the three boxes */
+.ab-feature{display:block;width:100%;max-width:640px;height:auto;margin:36px auto 0}
+@media(max-width:600px){.ab-feature{max-width:100%;margin-top:26px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ab-feature{background:#ece8df;border-radius:24px;padding:18px;box-sizing:border-box}}
+:root[data-theme="dark"] .ab-feature{background:#ece8df;border-radius:24px;padding:18px;box-sizing:border-box}
