@@ -94,14 +94,17 @@ form input,form textarea{width:100%;padding:11px 12px;margin-top:4px;border:1px 
 #other .card[data-service]:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 
 /* Special request banner + form */
-.sr-band{display:flex;align-items:center;justify-content:center;min-height:clamp(200px,20vw,384px);padding:30px 0;background:#000 url(../images/brand/banner.png) center/cover no-repeat;text-align:center}
-.sr{position:relative;display:inline-block;width:min(400px,90%);padding:34px 44px;background:none;border:0;color:#fff;font:inherit;text-align:center;cursor:pointer;z-index:0;transition:transform .2s}
-.sr::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);-webkit-mask:var(--ring) center/100% 100% no-repeat;mask:var(--ring) center/100% 100% no-repeat}
+.sr-band{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(200px,20vw,384px);overflow:hidden;background:#000 url(../images/brand/special-bg.jpg) center 22%/cover no-repeat;text-align:center}
+.sr-band::before,.sr-band::after{content:"";position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#e31b1b 0 17px,transparent 17px 26px)}
+.sr-band::before{top:10px}
+.sr-band::after{bottom:10px}
+.sr{display:block;width:min(560px,92%,36vw + 180px);padding:0;background:none;border:0;color:#fff;font:inherit;text-align:center;cursor:pointer;transition:transform .2s}
+.sr img{display:block;width:100%;height:auto}
 .sr:hover{transform:scale(1.04)}
-.sr:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:40px}
-.sr b{display:block;font-size:1.5rem;line-height:1.25;font-weight:700}
-.sr span{display:block;margin-top:4px;color:#d6d6d6;font-size:.88rem;line-height:1.4}
-@media(max-width:560px){.sr{padding:30px 30px}.sr b{font-size:1.35rem}}
+.sr:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:12px}
+.sr span{display:block;color:#e4e4e4;font-size:clamp(.75rem,1.2vw,1.05rem);line-height:1.35}
+.sr-logo{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:clamp(100px,11vw,190px);height:auto}
+@media(max-width:860px){.sr-band{flex-direction:column}.sr-logo{position:static;transform:none;width:56px;margin-bottom:2px}.sr{width:min(300px,92%)}}
 /* people photo straddling FAQ and Contact */
 :root{--pw:clamp(190px,26vw,260px)}
 #faq{padding-bottom:0}
