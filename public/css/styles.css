@@ -284,3 +284,5 @@ footer a{color:inherit}
 /* Product boxes: tidy title spacing and dotted divider */
 #other .card h3{display:flex;align-items:center;justify-content:center;min-height:3.9rem;margin:6px 16px 12px;padding:6px 0;font-size:1.1rem;line-height:1.2;letter-spacing:0;border-bottom:3px dotted var(--accent)}
 #other .card p{margin-top:0}
+
+.hero small .flag{display:inline-block;width:22px;height:22px;vertical-align:-6px;margin-left:4px}
