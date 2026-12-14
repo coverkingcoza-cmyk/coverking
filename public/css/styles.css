@@ -94,7 +94,7 @@ form input,form textarea{width:100%;padding:11px 12px;margin-top:4px;border:1px 
 #other .card[data-service]:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 
 /* Special request banner + form */
-.sr-band{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(200px,20vw,384px);overflow:hidden;background:#000 url(../images/brand/special-bg.jpg) center 22%/cover no-repeat;text-align:center}
+.sr-band{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(200px,20vw,384px);overflow:hidden;background:#101010;text-align:center}
 .sr-band::before,.sr-band::after{content:"";position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#e31b1b 0 17px,transparent 17px 26px)}
 .sr-band::before{top:10px}
 .sr-band::after{bottom:10px}
@@ -247,8 +247,8 @@ nav a.on{color:var(--accent)}
 @keyframes wiggle{0%,100%{transform:perspective(500px) rotateY(-18deg) rotateZ(-3deg)}50%{transform:perspective(500px) rotateY(18deg) rotateZ(3deg)}}
 @media(prefers-reduced-motion:reduce){#other .card .ic img{animation:none}}
 
-/* Stitch lines on page banners and FAQ */
-.sv-top,.ab-top,#faq{position:relative}
-.sv-top::before,.sv-top::after,.ab-top::before,.ab-top::after,#faq::before{content:"";position:absolute;left:0;right:0;height:4px;background:url(../images/brand/stitch.png) left center/106px 4px repeat-x;pointer-events:none}
-.sv-top::before,.ab-top::before,#faq::before{top:10px}
+/* Stitch lines on page banners */
+.sv-top,.ab-top{position:relative}
+.sv-top::before,.sv-top::after,.ab-top::before,.ab-top::after{content:"";position:absolute;left:0;right:0;height:4px;background:url(../images/brand/stitch.png) left center/106px 4px repeat-x;pointer-events:none}
+.sv-top::before,.ab-top::before{top:10px}
 .sv-top::after,.ab-top::after{bottom:10px}
