@@ -17,3 +17,15 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.card[data-service],.tag[data-service]')){e.preventDefault();openSvc(e.target.getAttribute('data-service'))}
 });
+
+/* Phone menu (burger) */
+(function(){
+ var b=document.getElementById('burger'),n=document.getElementById('nav');if(!b||!n)return;
+ function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+ b.addEventListener('click',function(){set(!n.classList.contains('open'))});
+ n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',function(e){if(n.classList.contains('open')&&!e.target.closest('header'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+ window.addEventListener('hashchange',function(){set(false)});
+ window.matchMedia('(min-width:701px)').addEventListener('change',function(e){if(e.matches)set(false)});
+})();
