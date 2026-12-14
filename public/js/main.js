@@ -4,6 +4,7 @@ function openImages(id){if(!S[id])return;cur=id;var s=S[id];
  if(!dlg.open)dlg.showModal();}
 function openSvc(id){if(!S[id])return;detail(id);if(!dlg.open)dlg.showModal();}
 document.addEventListener('click',function(e){
+ if(e.target.closest('[data-enquiry]')){e.preventDefault();Enquiry.popup();return}
  var rb=e.target.closest('[data-req],[data-quote]');
  if(rb){e.preventDefault();openForm(rb.getAttribute('data-req')||rb.getAttribute('data-quote'),rb.hasAttribute('data-req')?'request':'quote');return}
  if(e.target.closest('[data-special]')){e.preventDefault();special();if(!dlg.open)dlg.showModal();return}
