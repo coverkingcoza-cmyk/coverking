@@ -19,6 +19,15 @@ var SOCIAL=[
 
 /* ADD PHOTOS HERE: one line per photo, e.g. {s:'images/gallery/seat1.jpg',t:'Hilux seat covers'}, */
 var GALLERY=[
+ {s:'images/gallery/work-01.jpg',t:'Rear seat cover fitting'},
+ {s:'images/gallery/work-02.jpg',t:'Fortuner seat covers'},
+ {s:'images/gallery/work-03.jpg',t:'Outdoor patio blinds'},
+ {s:'images/gallery/work-04.jpg',t:'Patio blinds and cushions'},
+ {s:'images/gallery/work-05.jpg',t:'Ford Ranger dash cover with pockets'},
+ {s:'images/gallery/work-06.jpg',t:'Custom storage bag'},
+ {s:'images/gallery/work-07.jpg',t:'Raptor embroidery'},
+ {s:'images/gallery/work-08.jpg',t:'Fitting a Raptor seat cover'},
+ {s:'images/gallery/work-09.jpg',t:'Raptor seat covers, fitted'}
 ];
 
 /* About page slideshow: s = photo, t = thumbnail */
