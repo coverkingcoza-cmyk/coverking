@@ -262,3 +262,12 @@ nav a.on{color:var(--accent)}
 .dl-steps b,.dl-steps span{display:block}
 .dl-cta{text-align:center;margin-top:28px}
 footer a{color:inherit}
+
+/* Contact details: one light, consistent text style */
+.ct-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.ct-card{padding:24px 10px}
+.ct-card p,.ct-card a.val,.ct-card .hrs,.ct-card .hrs b,.ct-card p span,#contact .contact p,#contact .contact a{font-size:.85rem;font-weight:300;line-height:1.7;overflow-wrap:anywhere}
+.ct-card .hrs{display:flex;justify-content:space-between;gap:8px;max-width:190px;margin:0 auto}
+.ct-card .hrs *{white-space:nowrap}
+#contact .contact h3{font-size:.95rem;letter-spacing:1.5px;color:var(--accent)}
+#contact .contact a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
