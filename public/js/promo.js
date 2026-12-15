@@ -1,4 +1,4 @@
-/* Special R300 pop-up: appears once, when the visitor scrolls down from the hero */
+/* Special 30% pop-up: appears once, when the visitor scrolls down from the hero */
 (function(){
  var pd=document.getElementById('promo'),pf=document.getElementById('pf'),hero=document.getElementById('top');
  if(!pd||!pf||!hero||!pd.showModal)return;
@@ -39,7 +39,7 @@
  pd.addEventListener('click',function(e){if(e.target.closest('.x')||e.target===pd)pd.close()});
  pf.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
-  var msg='SPECIAL DISCOUNT: R300 OFF (same-day request and deposit)\nHi Cover King, I would like to claim the R300 discount.\nName: '+f.n.value+'\nPhone: '+f.p.value+'\nVehicle: '+f.v.value+'\nNeed: '+f.m.value;
+  var msg='SPECIAL DISCOUNT: 30% OFF (same-day request and deposit)\nHi Cover King, I would like to claim the 30% discount.\nName: '+f.n.value+'\nPhone: '+f.p.value+'\nVehicle: '+f.v.value+'\nNeed: '+f.m.value;
   window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');
  });
 })();
