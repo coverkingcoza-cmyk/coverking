@@ -317,7 +317,7 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
 
 .dl-feature{display:block;width:min(720px,100%);height:auto;margin:36px auto 0}
 
-/* R300 special pop-up: red so it stands apart from the other forms */
+/* 30% special pop-up: red so it stands apart from the other forms */
 #promo{max-width:520px;background:linear-gradient(170deg,#d62828 0%,#a4161a 55%,#7d0e12 100%);color:#fff;overflow:auto}
 #promo .x{color:#fff;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 #promo .promo-img{display:block;width:100%;height:auto}
@@ -330,3 +330,29 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
 #promo label.dep input{accent-color:#fff}
 #promo .btn{background:#fff;color:#a4161a;border:0;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #promo .promo-foot{margin:18px 0 0;padding-top:14px;border-top:3px dotted #fff;text-align:center;font-weight:800;letter-spacing:1px;line-height:1.5}
+
+/* 30% special: flyer on the left, red form panel on the right */
+#promo{max-width:1020px;width:calc(100% - 24px);background:transparent;box-shadow:none;border-radius:0;max-height:none;overflow:visible}
+#promo .promo-grid{display:grid;grid-template-columns:46fr 54fr;align-items:center}
+#promo .promo-img{display:block;width:106%;max-width:none;height:auto;margin-right:-6%;position:relative;z-index:1;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+#promo .promo-panel{padding:26px 30px 22px 46px;border-radius:0 56px 56px 0;max-height:90vh;overflow:auto;background:linear-gradient(170deg,#d62828 0%,#a4161a 55%,#7d0e12 100%);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#promo .dlg h3{font-size:1.9rem}
+#promo label{margin-bottom:10px}
+#promo .x{top:12px;right:18px}
+@media(max-width:760px){
+ #promo{max-height:92vh;overflow:auto}
+ #promo .promo-grid{grid-template-columns:1fr}
+ #promo .promo-img{width:78%;max-width:340px;margin:0 auto -34px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+ #promo .promo-panel{padding:48px 20px 20px;border-radius:28px;max-height:none;overflow:visible}
+ #promo .x{top:8px;right:10px;z-index:3}
+}
+@media(min-width:761px){
+ #promo .promo-panel{padding-top:20px;padding-bottom:16px}
+ #promo .dlg h3{font-size:1.7rem;margin-bottom:4px}
+ #promo .dlg .lead{margin:0 0 8px;font-size:.92rem}
+ #promo label{margin-bottom:4px;font-size:.88rem}
+ #promo input:not([type=checkbox]){padding-top:8px;padding-bottom:8px}
+ #promo label.dep{margin:6px 0;padding:8px 12px;font-size:.82rem}
+ #promo .btn{margin-top:10px}
+ #promo .promo-foot{margin-top:10px;padding-top:8px;font-size:.82rem}
+}
