@@ -356,3 +356,6 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
  #promo .btn{margin-top:10px}
  #promo .promo-foot{margin-top:10px;padding-top:8px;font-size:.82rem}
 }
+
+.social-row{display:flex;justify-content:center;gap:16px;margin-top:28px}
+.social-row .fb{margin:0}
