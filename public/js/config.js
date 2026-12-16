@@ -14,7 +14,7 @@ var CONTACT={
  hours:[['Mon–Thu','07:00–16:00'],['Friday','07:00–15:00'],['Saturday','Closed'],['Sunday','Closed']]
 };
 var SOCIAL=[
- ['Facebook','<img src="icons/facebook.png" alt="">','https://www.facebook.com/afronyeleti?mibextid=ZbWKwL'],['Instagram','◎',''],['TikTok','♪',''],['WhatsApp','✆','https://wa.me/'+WHATSAPP],['YouTube','▶',''],['X','𝕏','']
+ ['Facebook','<img src="icons/facebook.png" alt="">','https://www.facebook.com/afronyeleti?mibextid=ZbWKwL'],['Instagram','◎',''],['TikTok','<img src="icons/tiktok.svg" alt="">','https://www.tiktok.com/@cover.king69'],['WhatsApp','✆','https://wa.me/'+WHATSAPP],['YouTube','▶',''],['X','𝕏','']
 ];
 
 /* ADD PHOTOS HERE: one line per photo, e.g. {s:'images/gallery/seat1.jpg',t:'Hilux seat covers'}, */
