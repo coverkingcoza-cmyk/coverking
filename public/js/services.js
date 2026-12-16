@@ -20,12 +20,12 @@ function detail(id){
  cur=id;var s=S[id],g='';
  if(s.images.length){s.images.forEach(function(u){g+='<img src="'+esc(u)+'" alt="'+esc(s.t)+'" loading="lazy">'})}
  else{for(var k=0;k<3;k++)g+='<div class="ph"><b>'+s.i+'</b>Photo coming soon</div>'}
- view.innerHTML='<h3>'+s.i+' '+esc(s.t)+'</h3><p class="lead">'+esc(s.d)+'</p><div class="gal">'+g+'</div><ul class="tick">'+s.f.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="dep">⚠️ <span><b>Please note:</b> no work starts without a deposit of at least 40%.</span></p><button class="btn" id="rq">Request a Quotation</button>';
+ view.innerHTML='<h3>'+s.i+' '+esc(s.t)+'</h3><p class="lead">'+esc(s.d)+'</p><div class="gal">'+g+'</div><ul class="tick">'+s.f.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="dep">⚠️ <span><b>Please note:</b> no work starts without a deposit of at least '+depPct(id)+'%.</span></p><button class="btn" id="rq">Request a Quotation</button>';
  document.getElementById('rq').onclick=function(){quote()};
 }
 function quote(mode){
  var s=S[cur],rq=mode==='request',verb=rq?'Request':'Quote';
- view.innerHTML='<button class="back" id="bk">← Back</button><h3>'+verb+': '+esc(s.t)+'</h3><p class="lead">Fill in your details and we’ll get back to you.</p><form id="qf"><label>Your name<input name="n" required></label><label>Phone number<input name="p" type="tel" required></label><label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>Anything else?<textarea name="m" rows="3"></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least 40%</b>.</span></label><button class="btn" type="submit">Send '+verb+' via WhatsApp</button></form>';
+ view.innerHTML='<button class="back" id="bk">← Back</button><h3>'+verb+': '+esc(s.t)+'</h3><p class="lead">Fill in your details and we’ll get back to you.</p><form id="qf"><label>Your name<input name="n" required></label><label>Phone number<input name="p" type="tel" required></label><label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>Anything else?<textarea name="m" rows="3"></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least '+depPct(cur)+'%</b>.</span></label><button class="btn" type="submit">Send '+verb+' via WhatsApp</button></form>';
  document.getElementById('bk').onclick=function(){detail(cur)};
  document.getElementById('qf').onsubmit=function(e){
   e.preventDefault();var f=e.target;
@@ -38,7 +38,7 @@ function quote(mode){
 var MAX_FILES=8,MAX_MB=10,picks=[];
 function special(){
  picks=[];
- view.innerHTML='<h3>Special Request</h3><p class="lead">Tell us in detail what you’re looking for and add photos if you have them. We’ll come back to you with a quote.</p><form id="sf" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="phone" type="tel" required autocomplete="tel"></label><label>Email address<input name="email" type="email" required autocomplete="email"></label><label>What are you looking for?<textarea name="details" rows="5" required placeholder="Tell us about the item, vehicle or product, sizes, colours and anything else we should know"></textarea></label><label>Photos (optional)<span class="drop" id="dz"><b>+ Add photos</b><small>Up to '+MAX_FILES+' images, '+MAX_MB+'MB each</small><input type="file" id="fi" accept="image/*" multiple></span></label><div class="thumbs" id="th"></div><div class="msg err" id="er" hidden></div><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least 40%</b>.</span></label><button class="btn" type="submit" id="go">Send Request</button></form>';
+ view.innerHTML='<h3>Special Request</h3><p class="lead">Tell us in detail what you’re looking for and add photos if you have them. We’ll come back to you with a quote.</p><form id="sf" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="phone" type="tel" required autocomplete="tel"></label><label>Email address<input name="email" type="email" required autocomplete="email"></label><label>What are you looking for?<textarea name="details" rows="5" required placeholder="Tell us about the item, vehicle or product, sizes, colours and anything else we should know"></textarea></label><label>Photos (optional)<span class="drop" id="dz"><b>+ Add photos</b><small>Up to '+MAX_FILES+' images, '+MAX_MB+'MB each</small><input type="file" id="fi" accept="image/*" multiple></span></label><div class="thumbs" id="th"></div><div class="msg err" id="er" hidden></div><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit" id="go">Send Request</button></form>';
  var fi=document.getElementById('fi');
  fi.onchange=function(){
   var er=document.getElementById('er');er.hidden=true;
@@ -68,7 +68,7 @@ function sendSpecial(e){
  if(f.website.value)return; /* spam trap */
  if(!f.name.value.trim()||!f.phone.value.trim()||!f.email.value.trim()||!f.details.value.trim()){return showErr('Please fill in your name, phone, email and details.')}
  if(!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){return showErr('Please enter a valid email address.')}
- if(!f.dep.checked){return showErr('Please tick the box to confirm the 40% deposit.')}
+ if(!f.dep.checked){return showErr('Please tick the box to confirm the deposit.')}
  if(!QUOTE_ENDPOINT){return showErr('This form is not connected to email yet. Please contact us directly for now.')}
  var fd=new FormData();
  fd.append('subject','Special request from the Cover King website');
