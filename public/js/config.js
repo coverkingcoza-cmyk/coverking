@@ -2,8 +2,8 @@
 /* ===== EDIT ME ===== */
 var QUOTE_ENDPOINT=''; // paste your form/mail handler URL here when the domain mail is ready (receives name, phone, email, details + photo files as multipart form data)
 var WHATSAPP='27849876840'; // your WhatsApp number, international format, no + or spaces
-var DEP_ALL='at least 50% (40% for Outdoor Blinds)'; // deposit wording used where no single product is chosen
-function depPct(id){return id==='outdoor-blinds'?40:50} // deposit % per product: 50%, Outdoor Blinds 40%
+var DEP_ALL='at least 50% (60% for Outdoor Blinds)'; // deposit wording used where no single product is chosen
+function depPct(id){return id==='outdoor-blinds'?60:50} // deposit % per product: 50%, Outdoor Blinds 60%
 
 /* EDIT ME: fill in your real details and social links (leave '' until ready) */
 var CONTACT={
