@@ -344,3 +344,4 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
 .dl-logos .lg span{font-weight:700;font-size:.8rem;color:#444}
 .dl-logos .lg img + span{display:none}
 .dl-two{max-width:820px;margin-left:auto;margin-right:auto}
+.dl-logos .lg img[src$="paxi.png"]{max-width:100%;max-height:none;border-radius:8px}
