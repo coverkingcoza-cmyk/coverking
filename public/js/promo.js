@@ -2,10 +2,7 @@
 (function(){
  var pd=document.getElementById('promo'),pf=document.getElementById('pf'),hero=document.getElementById('top');
  if(!pd||!pf||!hero||!pd.showModal)return;
- var KEY='ck_promo_seen';
- function seen(){try{return sessionStorage.getItem(KEY)==='1'}catch(e){return false}}
- function mark(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
- var shown=seen();
+ var shown=false;
 
  /* Light yellow confetti burst, about 3 seconds, skipped if the visitor prefers less motion */
  function confetti(){
@@ -32,10 +29,10 @@
   if(!home||home.hidden)return;
   if(window.scrollY>hero.offsetHeight*0.3){
    if(document.querySelector('dialog[open]'))return;
-   shown=true;mark();window.removeEventListener('scroll',check);pd.showModal();confetti();
+   shown=true;window.removeEventListener('scroll',check);pd.showModal();confetti();
   }
  }
- if(!shown)window.addEventListener('scroll',check,{passive:true});
+ window.addEventListener('scroll',check,{passive:true});
  pd.addEventListener('click',function(e){if(e.target.closest('.x')||e.target===pd)pd.close()});
  pf.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
