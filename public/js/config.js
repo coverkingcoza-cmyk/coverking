@@ -1,9 +1,9 @@
 /* Your settings: edit this file */
 /* ===== EDIT ME ===== */
 var QUOTE_ENDPOINT=''; // paste your form/mail handler URL here when the domain mail is ready (receives name, phone, email, details + photo files as multipart form data)
+/* Deposit: 50%, except Outdoor Blinds at 40% */
+function depFor(id){return id==='outdoor-blinds'?'40%':'50%'}
 var WHATSAPP='27849876840'; // your WhatsApp number, international format, no + or spaces
-var DEP_ALL='at least 50% (60% for Outdoor Blinds)'; // deposit wording used where no single product is chosen
-function depPct(id){return id==='outdoor-blinds'?60:50} // deposit % per product: 50%, Outdoor Blinds 60%
 
 /* EDIT ME: fill in your real details and social links (leave '' until ready) */
 var CONTACT={
@@ -16,7 +16,7 @@ var CONTACT={
  hours:[['Mon–Thu','07:00–16:00'],['Friday','07:00–15:00'],['Saturday','Closed'],['Sunday','Closed']]
 };
 var SOCIAL=[
- ['Facebook','<img src="icons/facebook.png" alt="">','https://www.facebook.com/afronyeleti?mibextid=ZbWKwL'],['Instagram','◎',''],['TikTok','♪',''],['WhatsApp','✆','https://wa.me/'+WHATSAPP],['YouTube','▶',''],['X','𝕏','']
+ ['Facebook','<img src="icons/facebook.png" alt="">','https://www.facebook.com/afronyeleti?mibextid=ZbWKwL'],['Instagram','◎',''],['TikTok','<img src="icons/tiktok.svg" alt="">','https://www.tiktok.com/@cover.king69'],['WhatsApp','✆','https://wa.me/'+WHATSAPP],['YouTube','▶',''],['X','𝕏','']
 ];
 
 /* ADD PHOTOS HERE: one line per photo, e.g. {s:'images/gallery/seat1.jpg',t:'Hilux seat covers'}, */
