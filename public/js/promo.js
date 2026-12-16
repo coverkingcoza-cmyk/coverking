@@ -1,5 +1,10 @@
 /* Special 30% pop-up: appears once, when the visitor scrolls down from the hero */
 (function(){
+ if(document.getElementById('promo'))return;
+ var s=document.createElement('style');s.textContent="/* 30% special pop-up: red so it stands apart from the other forms */\n#promo{max-width:520px;background:linear-gradient(170deg,#d62828 0%,#a4161a 55%,#7d0e12 100%);color:#fff;overflow:auto}\n#promo .x{color:#fff;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.6)}\n#promo .promo-img{display:block;width:100%;height:auto}\n#promo .dlg{padding:18px 22px 22px}\n#promo .dlg h3{font-size:1.8rem;margin-bottom:6px}\n#promo .dlg .lead{color:#ffe4e4}\n#promo label{color:#fff}\n#promo input:not([type=checkbox]),#promo textarea{background:#fff;color:#111;border:2px solid #fff}\n#promo label.dep{border:2px dashed #fff;background:rgba(0,0,0,.18);color:#fff}\n#promo label.dep input{accent-color:#fff}\n#promo .btn{background:#fff;color:#a4161a;border:0;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.3)}\n#promo .promo-foot{margin:18px 0 0;padding-top:14px;border-top:3px dotted #fff;text-align:center;font-weight:800;letter-spacing:1px;line-height:1.5}\n/* 30% special: flyer on the left, red form panel on the right */\n#promo{max-width:1020px;width:calc(100% - 24px);background:transparent;box-shadow:none;border-radius:0;max-height:none;overflow:visible}\n#promo .promo-grid{display:grid;grid-template-columns:46fr 54fr;align-items:center}\n#promo .promo-img{display:block;width:106%;max-width:none;height:auto;margin-right:-6%;position:relative;z-index:1;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}\n#promo .promo-panel{padding:26px 30px 22px 46px;border-radius:0 56px 56px 0;max-height:90vh;overflow:auto;background:linear-gradient(170deg,#d62828 0%,#a4161a 55%,#7d0e12 100%);box-shadow:0 20px 60px rgba(0,0,0,.45)}\n#promo .dlg h3{font-size:1.9rem}\n#promo label{margin-bottom:10px}\n#promo .x{top:12px;right:18px}\n@media(max-width:760px){\n #promo{max-height:92vh;overflow:auto}\n #promo .promo-grid{grid-template-columns:1fr}\n #promo .promo-img{width:78%;max-width:340px;margin:0 auto -34px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}\n #promo .promo-panel{padding:48px 20px 20px;border-radius:28px;max-height:none;overflow:visible}\n #promo .x{top:8px;right:10px;z-index:3}\n}\n@media(min-width:761px){\n #promo .promo-panel{padding-top:20px;padding-bottom:16px}\n #promo .dlg h3{font-size:1.7rem;margin-bottom:4px}\n #promo .dlg .lead{margin:0 0 8px;font-size:.92rem}\n #promo label{margin-bottom:4px;font-size:.88rem}\n #promo input:not([type=checkbox]){padding-top:8px;padding-bottom:8px}\n #promo label.dep{margin:6px 0;padding:8px 12px;font-size:.82rem}\n #promo .btn{margin-top:10px}\n #promo .promo-foot{margin-top:10px;padding-top:8px;font-size:.82rem}\n}";document.head.appendChild(s);
+ document.body.insertAdjacentHTML('beforeend',"<dialog id=\"promo\" aria-label=\"Special discount\"><button class=\"x\" aria-label=\"Close\">\u00d7</button>\n<div class=\"promo-grid\"><img class=\"promo-img\" src=\"images/brand/promo-special.webp\" alt=\"Cover King special offer\" width=\"860\" height=\"857\">\n<div class=\"dlg promo-panel\">\n<h3>Save 30% Today!</h3>\n<p class=\"lead\">Request <b>and</b> pay your deposit on the <b>same day</b> and get 30% off, whatever you order. Use this form to claim it.</p>\n<form id=\"pf\">\n<label>Your name<input name=\"n\" required></label>\n<label>Phone number<input name=\"p\" type=\"tel\" required></label>\n<label>Vehicle make, model and year<input name=\"v\" placeholder=\"e.g. Toyota Hilux 2019 double cab\"></label>\n<label>What do you need?<textarea name=\"m\" rows=\"2\"></textarea></label>\n<label class=\"dep\"><input type=\"checkbox\" name=\"same\" required><span>I will request <b>and</b> pay my deposit <b>today</b>.</span></label>\n<label class=\"dep\"><input type=\"checkbox\" name=\"dep\" required><span>I understand that <b>no work starts without a deposit of at least 50%</b> (<b>60% for outdoor blinds</b>).</span></label>\n<button class=\"btn\" type=\"submit\">Claim My 30% Discount</button>\n</form>\n<p class=\"promo-foot\">\u2605 SPECIAL DISCOUNT \u2605<br>30% off any order when you request and pay your deposit on the same day.</p>\n</div></div></dialog>");
+})();
+(function(){
  var pd=document.getElementById('promo'),pf=document.getElementById('pf'),hero=document.getElementById('top');
  if(!pd||!pf||!hero||!pd.showModal)return;
  var shown=false;
@@ -26,7 +31,7 @@
  function check(){
   if(shown)return;
   var home=document.getElementById('home');
-  if(!home||home.hidden)return;
+  if(home?home.hidden:location.hash.length>1&&location.hash!=='#top')return;
   if(window.scrollY>hero.offsetHeight*0.3){
    if(document.querySelector('dialog[open]'))return;
    shown=true;window.removeEventListener('scroll',check);pd.showModal();confetti();
@@ -37,6 +42,6 @@
  pf.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
   var msg='SPECIAL DISCOUNT: 30% OFF (same-day request and deposit)\nHi Cover King, I would like to claim the 30% discount.\nName: '+f.n.value+'\nPhone: '+f.p.value+'\nVehicle: '+f.v.value+'\nNeed: '+f.m.value;
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  window.open('https://wa.me/'+(window.WHATSAPP||'27849876840')+'?text='+encodeURIComponent(msg),'_blank','noopener');
  });
 })();
