@@ -1,8 +1,9 @@
 /* Your settings: edit this file */
 /* ===== EDIT ME ===== */
 var QUOTE_ENDPOINT=''; // paste your form/mail handler URL here when the domain mail is ready (receives name, phone, email, details + photo files as multipart form data)
-/* Deposit: 50%, except Outdoor Blinds at 40% */
-function depFor(id){return id==='outdoor-blinds'?'40%':'50%'}
+/* Deposit: at least 50%, and at least 60% for Outdoor Blinds */
+var DEP_ALL='at least 50% (60% for Outdoor Blinds)';
+function depFor(id){return id==='outdoor-blinds'?'60%':'50%'}
 var WHATSAPP='27849876840'; // your WhatsApp number, international format, no + or spaces
 
 /* EDIT ME: fill in your real details and social links (leave '' until ready) */
