@@ -9,7 +9,8 @@
 <body>
 <header><div class="wrap">
 <a href="#top" class="logo" role="img" aria-label="Cover King"></a>
-<nav><a class="l" href="#top">Home</a><a class="l" href="#our-services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a class="l" href="#delivery">Delivery</a><a class="btn" href="#contact-us" style="padding:8px 18px">Contact Us</a></nav>
+<button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+<nav id="nav"><a class="l" href="#top">Home</a><a class="l" href="#our-services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a class="l" href="#delivery">Delivery</a><a class="btn" href="#contact-us" style="padding:8px 18px">Contact Us</a></nav>
 </div></header>
 
 <main id="home">
@@ -20,7 +21,7 @@
 <small>WE DELIVER NATIONWIDE <img class="flag" src="icons/flag-za.png" alt="South African flag" width="22" height="22"></small>
 <h1>Protect Your Seat<br>With Custom Covers</h1>
 <p>We make and fit customised seat covers and dashboard covers for all makes and models, 4x4 bakkies, trucks and motorbikes.</p>
-<a class="btn" href="#contact-us">Get A Quote</a><a class="btn ghost" href="#our-services">View Services</a>
+<a class="btn" href="#contact-us" data-enquiry>Get A Quote</a><a class="btn ghost" href="#our-services">View Services</a>
 </div></div>
 <div class="strip">Premium canvas · Oil &amp; dust resistant · Waterproof · Machine washable</div>
 
@@ -95,7 +96,7 @@
 <div><h3>VISIT US</h3><p>14228 Namhlanje St, Palm Ridge,<br>Katlehong, 1488, South Africa<br>We courier nationwide 🇿🇦</p></div>
 <div><h3>OPEN HOURS</h3><p>Mon–Thu 07:00–16:00<br>Friday 07:00–15:00<br>Saturday &amp; Sunday closed</p></div>
 </div>
-<div class="social-row"><a class="fb" href="https://www.facebook.com/afronyeleti?mibextid=ZbWKwL" target="_blank" rel="noopener" aria-label="Cover King on Facebook"><img src="icons/facebook.png" alt="" width="44" height="44"></a><a class="fb" href="https://www.tiktok.com/@cover.king69" target="_blank" rel="noopener" aria-label="Cover King on TikTok"><img src="icons/tiktok.svg" alt="" width="44" height="44"></a></div>
+<a class="fb" href="https://www.facebook.com/afronyeleti?mibextid=ZbWKwL" target="_blank" rel="noopener" aria-label="Cover King on Facebook"><img src="icons/facebook.png" alt="" width="44" height="44"></a>
 </div></section>
 <div class="strip">Premium canvas · Oil &amp; dust resistant · Waterproof · Machine washable</div>
 
@@ -108,7 +109,7 @@
 </div></section>
 <section><div class="wrap">
 <div class="chips" id="sv-chips" role="group" aria-label="Filter services"></div>
-<p class="dep">⚠️ <span><b>Please note:</b> no work starts without a deposit of at least 50% (40% for Outdoor Blinds).</span></p>
+<p class="dep">⚠️ <span><b>Please note:</b> no work starts without a deposit of at least 50% (60% for Outdoor Blinds).</span></p>
 <div class="svg-grid" id="sv-grid"></div>
 </div></section>
 <section class="alt" style="text-align:center"><div class="wrap">
@@ -141,7 +142,7 @@
 <div>
 <h2>Send Us A Message</h2>
 <p style="color:var(--mute)">Fill in your details and we’ll reply on WhatsApp.</p>
-<form class="ct-form" id="ct-form"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" required autocomplete="tel"></label><label>Email address<input name="e" type="email" autocomplete="email"></label><label>Vehicle make, model and year (if relevant)<input name="v"></label><label>How can we help?<textarea name="m" rows="4" required></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least 50% (40% for Outdoor Blinds)</b>.</span></label><button class="btn" type="submit">Send via WhatsApp</button></form>
+<form class="ct-form" id="ct-form"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" required autocomplete="tel"></label><label>Email address<input name="e" type="email" autocomplete="email"></label><label>Vehicle make, model and year (if relevant)<input name="v"></label><label>How can we help?<textarea name="m" rows="4" required></textarea></label><div id="ct-pb"></div><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least 50% (60% for Outdoor Blinds)</b>.</span></label><button class="btn" type="submit">Send via WhatsApp</button><div class="msg" id="ct-ok" role="status" hidden></div></form>
 </div>
 <div>
 <h2>Find Us</h2>
@@ -166,76 +167,66 @@
 <div class="ms"><b>2025</b><p>In 2025 the King was ready to stand on his own and take over the manufacturing and designing of car accessories.</p></div>
 <div class="ms"><b>Our aim</b><p>Good quality materials and the best service money can buy.</p></div>
 </div>
+<img class="ab-feature" src="images/products/dash-cover-feature.webp" alt="Black custom dashboard cover with two zippered pockets" width="1000" height="329" loading="lazy" decoding="async">
 </div></section>
 
 <section style="text-align:center"><div class="wrap">
 <h2>Ready For A Quote?</h2>
 <p class="sub">Tell us your vehicle and we’ll send you a quote.</p>
-<a class="btn" href="#contact-us">Get A Quote</a> <a class="btn ghost" href="#top">Back To Home</a>
+<a class="btn" href="#contact-us" data-enquiry>Get A Quote</a> <a class="btn ghost" href="#top">Back To Home</a>
 </div></section>
 </main>
 <main id="delivery-page" hidden>
 <section class="sv-top"><div class="wrap">
 <small class="eyebrow">FROM OUR WORKSHOP TO YOU</small>
 <h1><span class="doodle">Delivery</span></h1>
-<p class="sub">We deliver nationwide with trusted couriers, or you can send your own.</p>
+<p class="sub">Made to order in South Africa. Choose how you’d like to get it.</p>
 </div></section>
 <section><div class="wrap">
 <h2>How We Deliver</h2>
-<p class="dl-lead">Cover King delivers with <b>PostNet</b>, <b>The Courier Guy</b> and <b>PAXI</b>. Prefer your own courier? You can send yours to collect from us.</p>
-<div class="grid dl">
-<div class="card prov"><div class="logo"><img src="images/delivery/postnet.png" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div><h3>PostNet</h3><p>A trusted courier with branches across South Africa.</p></div>
-<div class="card prov"><div class="logo"><img src="images/delivery/courier-guy.png" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div><h3>The Courier Guy</h3><p>A reliable door-to-door courier service.</p></div>
-<div class="card prov"><div class="logo"><img src="images/delivery/paxi.png" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></div><h3>PAXI</h3><p>Affordable delivery to a pick-up point near you.</p></div>
-<div class="card prov"><div class="logo own">🚚</div><h3>Send Your Own</h3><p>Arrange your own courier to collect from us:<br>14228 Namhlanje St, Palm Ridge, Katlehong, 1488.<br>Mon–Thu 07:00–16:00, Fri 07:00–15:00. Closed weekends.</p></div>
+<p class="dl-intro">Cover King ships your order with <b>PostNet</b>, <b>The Courier Guy</b> or <b>Paxi</b>. We’ll suggest the best option for your town and parcel size and confirm the cost before you order.</p>
+<div class="grid dl dl-logos">
+<div class="card"><div class="lg"><img src="images/delivery/postnet.png" alt="" onerror="this.remove()"><span>PostNet</span></div><h3>PostNet</h3><p>Nationwide courier through PostNet.</p></div>
+<div class="card"><div class="lg"><img src="images/delivery/courier-guy.png" alt="" onerror="this.remove()"><span>The Courier Guy</span></div><h3>The Courier Guy</h3><p>Door-to-door courier across South Africa.</p></div>
+<div class="card"><div class="lg"><img src="images/delivery/paxi.png" alt="" onerror="this.remove()"><span>Paxi</span></div><h3>Paxi</h3><p>An affordable option for smaller parcels, collected at a PEP store near you.</p></div>
 </div>
-<img class="dl-feature" src="images/products/dash-cover-feature.webp" width="1100" height="362" alt="Custom dashboard cover with zip pockets" loading="lazy"></div></section>
+<p class="dl-note">PostNet, The Courier Guy and Paxi are independent companies. Prices and delivery times depend on your town and the size of your order.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+<h2>Prefer To Arrange It Yourself?</h2>
+<div class="grid dl dl-two">
+<div class="card"><b>🚚</b><h3>Send Your Own Courier</h3><p>Book your own courier or collect in person. We’ll have your order packed and ready at our workshop:<br>14228 Namhlanje St, Palm Ridge, Katlehong, 1488.<br>Mon–Thu 07:00–16:00, Fri 07:00–15:00.<br>Closed weekends.</p></div>
+<div class="card"><b>🛠️</b><h3>Have It Fitted</h3><p>We make and fit. Ask us to arrange a fitting for your vehicle.</p></div>
+</div></div></section>
 <section class="alt"><div class="wrap">
 <h2>From Order To Delivery</h2>
 <ol class="dl-steps">
 <li><b>Ask for a quote</b><span>Tell us the product, your vehicle or size, and your town.</span></li>
-<li><b>Confirm your order</b><span>We agree the price, delivery cost and expected date with you. Work starts once a deposit of at least 50% (40% for Outdoor Blinds) is paid.</span></li>
+<li><b>Confirm your order</b><span>We agree the price, delivery cost and expected date with you. Work starts once a deposit of at least 50% is paid (60% for Outdoor Blinds).</span></li>
 <li><b>We make it</b><span>Your order is cut and stitched in our own workshop.</span></li>
-<li><b>Delivery or collection</b><span>We send it with PostNet, The Courier Guy or PAXI, or your own courier collects it from us.</span></li>
+<li><b>Delivery or collection</b><span>We send it, hand it over or fit it, as agreed.</span></li>
 </ol></div></section>
 <section><div class="wrap" style="max-width:760px">
 <h2>Delivery Questions</h2>
-<details><summary>Which couriers do you use?</summary><p>We use PostNet, The Courier Guy and PAXI. Tell us your town and we’ll recommend the best option.</p></details>
-<details><summary>Can I use my own courier?</summary><p>Yes. Arrange your courier to collect from our workshop during our opening hours.</p></details>
-<details><summary>How much does delivery cost?</summary><p>It depends on the courier, your town and the size of your order. We confirm the cost before you order.</p></details>
+<details><summary>How much does delivery cost?</summary><p>It depends on your town and the size of your order. We confirm the cost before you order.</p></details>
 <details><summary>How long will it take?</summary><p>Every item is made to order, so timing depends on the product. We give you an expected date with your quote.</p></details>
 <details><summary>What should I check when it arrives?</summary><p>Check the parcel and contents straight away, and contact us if anything is damaged or not what you ordered.</p></details>
-<div class="dl-cta"><a class="btn" href="#contact-us">Get A Quote</a></div>
+<div class="dl-cta"><a class="btn" href="#contact-us" data-enquiry>Get A Quote</a></div>
 </div></section>
 </main>
-<footer>© 2026 <b>Cover King</b>. All rights reserved. · <a href="#delivery">Delivery</a></footer>
+<footer>© 2026 <b>Cover King</b>. All rights reserved. · <a href="#delivery">Delivery</a> · <a href="#contact-us">Contact Us</a></footer>
 <a class="wa-float" id="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><img src="icons/whatsapp.webp" alt=""></a>
 <dialog id="svc" aria-label="Service details"><button class="x" aria-label="Close">×</button><div class="dlg" id="view"></div></dialog>
 <script src="js/config.js"></script>
 <script src="js/effects.js"></script>
 <script src="js/services.js"></script>
+<script src="js/enquiry.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/slideshow.js"></script>
 <script src="js/contact.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/services-page.js"></script>
-<dialog id="promo" aria-label="Special discount"><button class="x" aria-label="Close">×</button>
-<div class="promo-grid"><img class="promo-img" src="images/brand/promo-special.webp" alt="Cover King special offer" width="860" height="857">
-<div class="dlg promo-panel">
-<h3>Save 30% Today!</h3>
-<p class="lead">Request <b>and</b> pay your deposit on the <b>same day</b> and get 30% off, whatever you order. Use this form to claim it.</p>
-<form id="pf">
-<label>Your name<input name="n" required></label>
-<label>Phone number<input name="p" type="tel" required></label>
-<label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label>
-<label>What do you need?<textarea name="m" rows="2"></textarea></label>
-<label class="dep"><input type="checkbox" name="same" required><span>I will request <b>and</b> pay my deposit <b>today</b>.</span></label>
-<label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least 50% (40% for Outdoor Blinds)</b>.</span></label>
-<button class="btn" type="submit">Claim My 30% Discount</button>
-</form>
-<p class="promo-foot">★ SPECIAL DISCOUNT ★<br>30% off any order when you request and pay your deposit on the same day.</p>
-</div></div></dialog>
+<script src="js/sound.js"></script>
 <script src="js/main.js"></script>
-<script src="js/promo.js"></script>
 </body>
 </html>
