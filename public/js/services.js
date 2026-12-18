@@ -20,12 +20,12 @@ function detail(id){
  cur=id;var s=S[id],g='';
  if(s.images.length){s.images.forEach(function(u){g+='<img src="'+esc(u)+'" alt="'+esc(s.t)+'" loading="lazy">'})}
  else{for(var k=0;k<3;k++)g+='<div class="ph"><b>'+s.i+'</b>Photo coming soon</div>'}
- view.innerHTML='<h3>'+s.i+' '+esc(s.t)+'</h3><p class="lead">'+esc(s.d)+'</p><div class="gal">'+g+'</div><ul class="tick">'+s.f.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="dep">⚠️ <span><b>Please note:</b> no work starts without a deposit of at least '+depPct(id)+'%.</span></p><button class="btn" id="rq">Request a Quotation</button>';
+ view.innerHTML='<h3>'+s.i+' '+esc(s.t)+'</h3><p class="lead">'+esc(s.d)+'</p><div class="gal">'+g+'</div><ul class="tick">'+s.f.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="dep">⚠️ <span><b>Please note:</b> no work starts without a deposit of '+DEP_ALL+'.</span></p><button class="btn" id="rq">Request a Quotation</button>';
  document.getElementById('rq').onclick=function(){quote()};
 }
 function quote(mode){
  var s=S[cur],rq=mode==='request',verb=rq?'Request':'Quote';
- view.innerHTML='<button class="back" id="bk">← Back</button><h3>'+verb+': '+esc(s.t)+'</h3><p class="lead">Fill in your details and we’ll get back to you.</p><form id="qf"><label>Your name<input name="n" required></label><label>Phone number<input name="p" type="tel" required></label><label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>Anything else?<textarea name="m" rows="3"></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of at least '+depPct(cur)+'%</b>.</span></label><button class="btn" type="submit">Send '+verb+' via WhatsApp</button></form>';
+ view.innerHTML='<button class="back" id="bk">← Back</button><h3>'+verb+': '+esc(s.t)+'</h3><p class="lead">Fill in your details and we’ll get back to you.</p><form id="qf"><label>Your name<input name="n" required></label><label>Phone number<input name="p" type="tel" required></label><label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>Anything else?<textarea name="m" rows="3"></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit">Send '+verb+' via WhatsApp</button></form>';
  document.getElementById('bk').onclick=function(){detail(cur)};
  document.getElementById('qf').onsubmit=function(e){
   e.preventDefault();var f=e.target;
