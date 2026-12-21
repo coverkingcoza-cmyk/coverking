@@ -364,3 +364,11 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
 .pop-lines span:hover,.pop-lines span:focus,.pop-lines span:active{transform:scale(1.12);color:var(--accent)}
 @media(max-width:600px){.pop-lines span:hover,.pop-lines span:focus,.pop-lines span:active{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.pop-lines span{transition:none;transform:none!important}}
+
+/* Real product photos in place of icons */
+.track a span .si{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
+.sv .ic .si{width:100%;height:160px;object-fit:cover;border-radius:12px;display:block}
+h3 .si{width:40px;height:40px;border-radius:8px;object-fit:cover;vertical-align:middle}
+.ph b .si{width:80px;height:80px;object-fit:cover}
+#other .card .ic:has(img[src*="/real/"]){padding:0;height:150px}
+#other .card .ic img[src*="/real/"]{width:100%;max-width:100%;height:100%;object-fit:cover;filter:none;animation:none}
