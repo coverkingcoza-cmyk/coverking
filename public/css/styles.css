@@ -351,3 +351,7 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
 .sr-sound{position:absolute;right:14px;top:22px;z-index:2;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.5);color:#fff;font-size:1.05rem;line-height:1;cursor:pointer}
 .sr-sound:hover{background:rgba(0,0,0,.75)}
 .sr-sound:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Seat cover image behind "Other Things We Make" */
+#other{position:relative;isolation:isolate;overflow:hidden}
+#other::before{content:"";position:absolute;inset:16px 0;z-index:-1;background:url(../images/products/seat-cover-backdrop.webp) center top/contain no-repeat;opacity:.22;pointer-events:none}
