@@ -1,7 +1,7 @@
 /* ===== Services page: cards + filter ===== */
 (function(){
  var CAT=[['all','All'],['vehicle','Vehicle'],['outdoor','Outdoor'],['bags','Bags']],
-  MAP={'seat-covers':'vehicle','dash-covers':'vehicle','transmission-covers':'vehicle','centre-consoles':'vehicle','cushions':'vehicle','spare-wheel-covers':'vehicle','outdoor-blinds':'outdoor','cooler-boxes':'outdoor','canvas-canopies':'outdoor','cattle-rail-cushions':'outdoor','bike-bags':'bags','campaign-bags':'bags'},
+  MAP={'seat-covers':'vehicle','rooflining':'vehicle','dash-covers':'vehicle','transmission-covers':'vehicle','centre-consoles':'vehicle','cushions':'vehicle','spare-wheel-covers':'vehicle','outdoor-blinds':'outdoor','cooler-boxes':'outdoor','canvas-canopies':'outdoor','cattle-rail-cushions':'outdoor','bike-bags':'bags','campaign-bags':'bags'},
   grid=document.getElementById('sv-grid'),chips=document.getElementById('sv-chips'),html='',ids=Object.keys(MAP);
  ids.forEach(function(id){var s=S[id];
   html+='<article class="sv" data-cat="'+MAP[id]+'"><button type="button" class="sv-hd" data-service="'+id+'" aria-label="'+esc(s.t)+' details"><div class="ic">'+s.i+'</div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></button><div class="sv-act"><button type="button" class="btn ghost" data-view="'+id+'">View Images</button><button type="button" class="btn" data-quote="'+id+'">Quote</button></div></article>'});

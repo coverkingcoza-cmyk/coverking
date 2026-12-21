@@ -11,8 +11,13 @@ var S={
 'bike-bags':{i:'🏍️',t:'Motorbike Bags',d:'Rugged bags for motorbike adventures.',f:['Waterproof','Dust resistant','Made for your bike'],images:[]},
 'campaign-bags':{i:'🎒',t:'Campaign Bags',d:'Branded and custom canvas bags for businesses and events.',f:['Custom sizes','Branding available','Bulk orders'],images:[]},
 'cattle-rail-cushions':{i:'🐄',t:'Cattle Rail Cushions',d:'Comfortable, hard wearing cushions for cattle rails.',f:['Weather resistant','Custom made','Easy to fit'],images:[]},
-'canvas-canopies':{i:'⛺',t:'Canvas Canopies',d:'Custom canvas canopies built for South African conditions.',f:['Made to measure','Waterproof','Heavy duty'],images:['images/gallery/slide-01.jpg','images/gallery/slide-02.jpg']}
+'canvas-canopies':{i:'⛺',t:'Canvas Canopies',d:'Custom canvas canopies built for South African conditions.',f:['Made to measure','Waterproof','Heavy duty'],images:['images/gallery/slide-01.jpg','images/gallery/slide-02.jpg']},
+'rooflining':{i:'',t:'Rooflining Repairs',d:'Sagging roof lining stripped and re-covered.',f:['Old fabric and foam removed','New lining fitted','Fitted to your vehicle'],images:[]}
 };
+/* Real product photos replace the icons */
+var MORE={'transmission-covers':['transmission'],'cushions':['load-bin-2','load-bin-1'],'cooler-boxes':['carry-bag-1','carry-bag-2'],'bike-bags':['bike-bags'],'campaign-bags':['solar-bag'],'cattle-rail-cushions':['cattle-rail'],'rooflining':['roofline-before','roofline-stripped','roofline-after'],'seat-covers':['threads']};
+Object.keys(MORE).forEach(function(k){S[k].images=S[k].images.concat(MORE[k].map(function(n){return 'images/real/'+n+'.webp'}))});
+['seat-covers', 'dash-covers', 'outdoor-blinds', 'canvas-canopies', 'transmission-covers', 'cushions', 'cooler-boxes', 'bike-bags', 'campaign-bags', 'cattle-rail-cushions', 'rooflining'].forEach(function(k){S[k].i='<img class="si" src="images/real/t-'+k+'.webp" alt="">'});
 document.getElementById('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi Cover King, I would like some information.');
 var dlg=document.getElementById('svc'),view=document.getElementById('view'),cur;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
