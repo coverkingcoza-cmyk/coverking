@@ -353,5 +353,9 @@ ul.why li:hover,ul.why li:focus,ul.why li:active{transform:scale(1.12);color:var
 .sr-sound:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* Seat cover image behind "Other Things We Make" */
-#other{position:relative;isolation:isolate;overflow:hidden}
-#other::before{content:"";position:absolute;inset:16px 0;z-index:-1;background:url(../images/products/seat-cover-backdrop.webp) center top/contain no-repeat;opacity:.22;pointer-events:none}
+#other{position:relative;isolation:isolate}
+#other::before{content:"";position:absolute;top:10px;left:0;right:0;height:440px;z-index:-1;background:url(../images/products/seat-cover-backdrop.webp) center top/contain no-repeat;pointer-events:none}
+#other h2{padding-top:250px}
+#other .sub{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:6px 16px;border-radius:20px;background:#fff;color:#1c1c1c}
+#other h2 .doodle{background:#fff;color:#1c1c1c;border-radius:50%}
+@media(max-width:600px){#other::before{height:360px}#other h2{padding-top:190px}}
