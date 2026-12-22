@@ -40,7 +40,7 @@ export async function POST(request) {
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: env.MAIL_FROM || 'Cover King Website <website@coverking.co.za>',
-      to: env.MAIL_TO || 'bow@coverking.co.za',
+      to: env.MAIL_TO || 'info@coverking.co.za',
       reply_to: /^\S+@\S+\.\S+$/.test(email) ? email : undefined,
       subject: get('subject') || 'Website enquiry',
       text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nVehicle: ${get('vehicle')}\n\n${details}`,
