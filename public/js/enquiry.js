@@ -102,8 +102,27 @@ var Captcha=(function(){
   }).then(function(r){if(!r.ok)throw new Error('bad')})
    .finally(function(){grecaptcha.reset(form.cap)});
  }
+ /* "Tick to enter" screen, once per visit. Live domain only, so it cannot lock you out elsewhere */
+ function gate(){
+  if(!/^(www\.)?coverking\.co\.za$/.test(location.hostname))return;
+  try{if(sessionStorage.getItem('ck-passed'))return}catch(e){}
+  load().then(function(){
+   var g=document.createElement('div'),root=document.documentElement;
+   g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-label','Visitor check');
+   g.style.cssText='position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.9)';
+   g.innerHTML='<div style="background:#fff;color:#111;padding:24px 16px;border-radius:16px;text-align:center"><p style="margin:0 0 16px;font-weight:700">Please tick the box to enter</p><div></div></div>';
+   document.body.appendChild(g);
+   var rest=Array.prototype.filter.call(document.body.children,function(el){return el!==g&&el.tagName!=='SCRIPT'&&el.querySelector('iframe[src*="recaptcha"]')===null&&!el.inert});
+   rest.forEach(function(el){el.inert=true});root.style.overflow='hidden';
+   grecaptcha.render(g.firstChild.lastChild,{sitekey:key,size:window.innerWidth<380?'compact':'normal',callback:function(){
+    try{sessionStorage.setItem('ck-passed','1')}catch(e){}
+    g.remove();root.style.overflow='';rest.forEach(function(el){el.inert=false});
+   }});
+  });
+ }
  function start(cfg){
   key=cfg.siteKey;QUOTE_ENDPOINT='/api/enquiry';
+  gate();
   /* Google's picture challenge hides behind a modal dialog, so open the pop-up non-modally */
   var d=document.getElementById('svc'),css=document.createElement('style');
   css.textContent='#svc[open]{position:fixed;inset:0;margin:auto;height:fit-content;z-index:1000;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}';
