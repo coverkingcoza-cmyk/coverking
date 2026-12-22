@@ -1,5 +1,5 @@
 /* Verifies the site-entry reCAPTCHA and issues the signed pass cookie */
-import { ALLOWED_HOSTS, PASS_COOKIE, PASS_TTL_SECONDS, createPass, gateReady } from '../lib/gate-pass.mjs';
+import { ALLOWED_HOSTS, PASS_COOKIE, PASS_TTL_SECONDS, createPass, gateReady } from '../lib/gate-pass.cjs';
 
 const reply = (status, body, headers = {}) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });

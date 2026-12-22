@@ -1,5 +1,5 @@
 /* Every visitor must pass reCAPTCHA before any page, asset, or API is served */
-import { PASS_COOKIE, SITE_KEY, gateReady, isValidPass, readCookie } from './lib/gate-pass.mjs';
+import { PASS_COOKIE, SITE_KEY, gateReady, isValidPass, readCookie } from './lib/gate-pass.cjs';
 
 export const config = {
   runtime: 'nodejs',
