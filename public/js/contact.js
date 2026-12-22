@@ -18,8 +18,8 @@
  if(QUOTE_ENDPOINT)cgo.textContent='Send Message';
  cf.onsubmit=function(e){e.preventDefault();var t=cgo.textContent;cgo.disabled=true;cgo.textContent='Sending…';cok.hidden=true;cok.classList.remove('err');
   Enquiry.send(cf,cpb,'Hi Cover King, I have an enquiry.','Enquiry from the Cover King website').then(function(how){
-   cok.textContent=how==='wa'?Enquiry.waNote:'Thank you! We’ve received your message and will get back to you soon.';cok.hidden=false;
-   if(how==='email'){cf.reset();cpb.clear()}
+   cok.innerHTML=Enquiry.note(how);cok.hidden=false;
+   if(how==='both'){cf.reset();cpb.clear()}
   }).catch(function(){cok.classList.add('err');cok.textContent='Something went wrong sending your message. Please try again or contact us directly.';cok.hidden=false})
   .then(function(){cgo.disabled=false;cgo.textContent=t})};
 })();

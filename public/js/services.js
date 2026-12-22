@@ -30,12 +30,15 @@ function detail(id){
 }
 function quote(mode){
  var s=S[cur],rq=mode==='request',verb=rq?'Request':'Quote';
- view.innerHTML='<button class="back" id="bk">← Back</button><h3>'+verb+': '+esc(s.t)+'</h3><p class="lead">Fill in your details and we’ll get back to you.</p><form id="qf"><label>Your name<input name="n" required></label><label>Phone number<input name="p" type="tel" required></label><label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>Anything else?<textarea name="m" rows="3"></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit">Send '+verb+' via WhatsApp</button></form>';
+ view.innerHTML='<button class="back" id="bk">← Back</button><h3>'+verb+': '+esc(s.t)+'</h3><p class="lead">Fill in your details and we’ll get back to you.</p><form id="qf"><label>Your name<input name="n" required></label><label>Phone number<input name="p" type="tel" required></label><label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>Anything else?<textarea name="m" rows="3"></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit">Send '+verb+'</button><div class="msg" id="qm" role="status" hidden></div></form>';
  document.getElementById('bk').onclick=function(){detail(cur)};
  document.getElementById('qf').onsubmit=function(e){
   e.preventDefault();var f=e.target;
   var msg='Hi Cover King, I would like to '+(rq?'request: ':'get a quote for: ')+s.t+'\nName: '+f.n.value+'\nPhone: '+f.p.value+'\nVehicle: '+f.v.value+'\nNotes: '+f.m.value;
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  var qm=document.getElementById('qm');
+  function say(t){qm.textContent=t;qm.hidden=!t}
+  say('');
+  Enquiry.both(f,{subject:verb+' for '+s.t,name:f.n.value.trim(),phone:f.p.value.trim(),vehicle:f.v.value.trim(),details:s.t+'\n'+f.m.value.trim()},[],say,msg).then(function(how){qm.innerHTML=Enquiry.note(how);qm.hidden=false}).catch(function(){});
  };
 }
 
@@ -71,17 +74,15 @@ function drawThumbs(){
 function sendSpecial(e){
  e.preventDefault();var f=e.target;
  if(f.website.value)return; /* spam trap */
- if(!f.name.value.trim()||!f.phone.value.trim()||!f.email.value.trim()||!f.details.value.trim()){return showErr('Please fill in your name, phone, email and details.')}
+ if(!f.elements.namedItem('name').value.trim()||!f.phone.value.trim()||!f.email.value.trim()||!f.details.value.trim()){return showErr('Please fill in your name, phone, email and details.')}
  if(!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){return showErr('Please enter a valid email address.')}
  if(!f.dep.checked){return showErr('Please tick the box to confirm the deposit.')}
- if(!QUOTE_ENDPOINT){return showErr('This form is not connected to email yet. Please contact us directly for now.')}
- var fd=new FormData();
- fd.append('subject','Special request from the Cover King website');
- ['name','phone','email','details'].forEach(function(k){fd.append(k,f[k].value.trim())});
- fd.append('website',f.website.value);
+ var fd={subject:'Special request from the Cover King website'};
+ ['name','phone','email','details'].forEach(function(k){fd[k]=f.elements.namedItem(k).value.trim()});
+ var msg='Hi Cover King, I have a special request.\nName: '+fd.name+'\nPhone: '+fd.phone+'\nEmail: '+fd.email+'\nDetails: '+fd.details;
  var go=document.getElementById('go');go.disabled=true;go.textContent='Sending…';
- Captcha.post(f,fd,picks,showErr).then(function(){
-  view.innerHTML='<h3>Thank you!</h3><p class="lead">We’ve received your request and will get back to you with a quote soon.</p><button class="btn" id="dn">Close</button>';
+ Enquiry.both(f,fd,picks,showErr,msg).then(function(how){
+  view.innerHTML='<h3>Almost done!</h3><p class="lead">'+Enquiry.note(how)+'</p><button class="btn" id="dn">Close</button>';
   document.getElementById('dn').onclick=function(){dlg.close()};
- }).catch(function(e){go.disabled=false;go.textContent='Send Request';if(e.message!=='captcha'&&e.message!=='size')showErr('Something went wrong sending your request. Please try again or contact us directly.')});
+ }).catch(function(){go.disabled=false;go.textContent='Send Request'});
 }

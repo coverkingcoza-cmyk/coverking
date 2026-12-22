@@ -27,35 +27,43 @@ var Enquiry=(function(){
   };
   return {files:function(){return picks},err:err,clear:function(){picks=[];draw();err('')}};
  }
- /* Sends by email endpoint (with photos) when QUOTE_ENDPOINT is set, otherwise opens WhatsApp with the details */
- function send(f,pb,intro,subject){
-  var d={n:f.n.value.trim(),p:f.p.value.trim(),e:f.e.value.trim(),v:f.v.value.trim(),m:f.m.value.trim()},files=pb.files();
-  if(QUOTE_ENDPOINT){
-   var fd=new FormData();
-   fd.append('subject',subject);fd.append('name',d.n);fd.append('phone',d.p);fd.append('email',d.e);fd.append('vehicle',d.v);fd.append('details',d.m);
-   return Captcha.post(f,fd,files,pb.err).then(function(){return 'email'});
-  }
-  var m=intro+'\nName: '+d.n+'\nPhone: '+d.p+(d.e?'\nEmail: '+d.e:'')+(d.v?'\nVehicle: '+d.v:'')+'\nMessage: '+d.m+(files.length?'\nPhotos: I will send '+files.length+' photo'+(files.length>1?'s':'')+' in this chat.':'');
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m),'_blank','noopener');
-  return Promise.resolve('wa');
+ /* Every form: opens WhatsApp AND emails the enquiry (once /api/enquiry is set up) */
+ var lastWa='';
+ function both(form,data,files,err,text){
+  var ready=QUOTE_ENDPOINT&&form.cap!=null;
+  if(ready&&!grecaptcha.getResponse(form.cap)){err('Please tick "I\'m not a robot".');return Promise.reject(new Error('captcha'))}
+  if(files.length)text+='\nPhotos: '+files.length+' (I can send them in this chat)';
+  lastWa='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);
+  window.open(lastWa,'_blank','noopener'); /* must run during the click or the browser blocks it */
+  if(!ready)return Promise.resolve('wa');
+  var fd=new FormData();
+  Object.keys(data).forEach(function(k){fd.append(k,data[k])});
+  return Captcha.post(form,fd,files,err).then(function(){return 'both'},function(){return 'wa'});
  }
- var WA_NOTE='WhatsApp is opening with your details. If you added photos, please attach them in the chat.';
+ function note(how){
+  return (how==='both'?'Your request has been emailed to us. ':'')+'Please press send in WhatsApp too. Attach any photos there. <a href="'+lastWa+'" target="_blank" rel="noopener">Open WhatsApp again</a>';
+ }
+ function send(f,pb,intro,subject){
+  var d={subject:subject,name:f.n.value.trim(),phone:f.p.value.trim(),email:f.e.value.trim(),vehicle:f.v.value.trim(),details:f.m.value.trim()};
+  var m=intro+'\nName: '+d.name+'\nPhone: '+d.phone+(d.email?'\nEmail: '+d.email:'')+(d.vehicle?'\nVehicle: '+d.vehicle:'')+'\nMessage: '+d.details;
+  return both(f,d,pb.files(),pb.err,m);
+ }
  function popup(){
-  view.innerHTML='<h3>Get A Quote</h3><p class="lead">Fill in your details, add photos if you have them, and we’ll get back to you with a quote.</p><form id="gq"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" required autocomplete="tel"></label><label>Email address (optional)<input name="e" type="email" autocomplete="email"></label><label>Vehicle make, model and year (if relevant)<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>What do you need?<textarea name="m" rows="3" required placeholder="Tell us the product, sizes, colours and anything else we should know"></textarea></label>'+PHOTO_HTML+'<label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit">'+(QUOTE_ENDPOINT?'Send Quote Request':'Send via WhatsApp')+'</button></form>';
+  view.innerHTML='<h3>Get A Quote</h3><p class="lead">Fill in your details, add photos if you have them, and we’ll get back to you with a quote.</p><form id="gq"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" required autocomplete="tel"></label><label>Email address (optional)<input name="e" type="email" autocomplete="email"></label><label>Vehicle make, model and year (if relevant)<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>What do you need?<textarea name="m" rows="3" required placeholder="Tell us the product, sizes, colours and anything else we should know"></textarea></label>'+PHOTO_HTML+'<label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit">Send Quote Request</button></form>';
   var f=document.getElementById('gq'),pb=photoBox(f),btn=f.querySelector('button.btn');
   f.onsubmit=function(e){
    e.preventDefault();btn.disabled=true;var t=btn.textContent;btn.textContent='Sending…';
    send(f,pb,'Hi Cover King, I would like a quote.','Quote request from the Cover King website').then(function(how){
-    view.innerHTML='<h3>'+(how==='wa'?'Almost done!':'Thank you!')+'</h3><p class="lead">'+(how==='wa'?WA_NOTE:'We’ve received your request and will get back to you with a quote soon.')+'</p><button class="btn" id="dn" type="button">Close</button>';
+    view.innerHTML='<h3>Almost done!</h3><p class="lead">'+note(how)+'</p><button class="btn" id="dn" type="button">Close</button>';
     document.getElementById('dn').onclick=function(){dlg.close()};
    }).catch(function(){btn.disabled=false;btn.textContent=t;pb.err('Something went wrong sending your request. Please try again or contact us directly.')});
   };
   if(!dlg.open)dlg.showModal();
  }
- return {photoBox:photoBox,send:send,popup:popup,waNote:WA_NOTE,photoHtml:PHOTO_HTML};
+ return {photoBox:photoBox,send:send,popup:popup,both:both,note:note,photoHtml:PHOTO_HTML};
 })();
 
-/* ===== reCAPTCHA + email. Stays on WhatsApp until /api/enquiry reports it is fully set up ===== */
+/* ===== reCAPTCHA + email. WhatsApp only until /api/enquiry reports it is fully set up ===== */
 var Captcha=(function(){
  var key='',loaded;
  function load(){
@@ -102,10 +110,18 @@ var Captcha=(function(){
   document.head.appendChild(css);
   d.showModal=function(){d.show()};
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.close()});
+  var p=document.getElementById('promo');
+  function addPromo(){
+   p=document.getElementById('promo');if(!p)return;
+   css.textContent+='#promo[open]{position:fixed;inset:0;margin:auto;height:fit-content;z-index:1001;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}';
+   p.showModal=function(){p.show()};
+   add(p.querySelector('#pf'));
+  }
+  if(p)addPromo();else document.addEventListener('DOMContentLoaded',addPromo);
   var cf=document.getElementById('ct-form');
   cf.querySelector('button.btn').textContent='Send Message';
   add(cf);
-  new MutationObserver(function(){add(d.querySelector('#gq'));add(d.querySelector('#sf'))}).observe(d,{childList:true,subtree:true});
+  new MutationObserver(function(){add(d.querySelector('#gq'));add(d.querySelector('#qf'));add(d.querySelector('#sf'))}).observe(d,{childList:true,subtree:true});
  }
  fetch('/api/enquiry').then(function(r){return r.json()}).then(function(c){if(c.ready)start(c)}).catch(function(){});
  return {post:post};

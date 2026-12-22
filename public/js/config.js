@@ -10,7 +10,7 @@ var WHATSAPP='27849876840'; // your WhatsApp number, international format, no + 
 var CONTACT={
  phone:'+27 84 987 6840',            /* e.g. '+27 12 345 6789' */
  whatsapp:'+27 84 987 6840',         /* shown as text; the WhatsApp button uses WHATSAPP above */
- email:'bow@coverking.co.za',            /* e.g. 'info@coverking.co.za' */
+ email:'info@coverking.co.za',            /* shown on the Contact page */
  address:'14228 Namhlanje St, Palm Ridge, Katlehong, 1488, South Africa',          /* e.g. '12 Main Road, Town, Province' */
  mapLink:'https://maps.app.goo.gl/dSYNCE1UaJ4DJs7c9',
  mapEmbed:'https://maps.google.com/maps?q=-26.4152498,28.1653933&z=17&output=embed',         /* Google Maps embed URL (Share > Embed a map > copy the src) */

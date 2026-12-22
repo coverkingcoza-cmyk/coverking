@@ -42,6 +42,10 @@
  pf.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
   var msg='SPECIAL DISCOUNT: 30% OFF (same-day request and deposit)\nHi Cover King, I would like to claim the 30% discount.\nName: '+f.n.value+'\nPhone: '+f.p.value+'\nVehicle: '+f.v.value+'\nNeed: '+f.m.value;
-  window.open('https://wa.me/'+(window.WHATSAPP||'27849876840')+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  var m=document.getElementById('pm');
+  if(!m){m=document.createElement('div');m.id='pm';m.className='msg';m.setAttribute('role','status');f.appendChild(m)}
+  function say(t){m.textContent=t;m.hidden=!t}
+  say('');
+  Enquiry.both(f,{subject:'30% discount claim from the Cover King website',name:f.n.value.trim(),phone:f.p.value.trim(),vehicle:f.v.value.trim(),details:'30% SAME-DAY DISCOUNT\n'+f.m.value.trim()},[],say,msg).then(function(how){m.innerHTML=Enquiry.note(how);m.hidden=false}).catch(function(){});
  });
 })();
