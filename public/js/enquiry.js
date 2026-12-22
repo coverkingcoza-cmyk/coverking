@@ -33,8 +33,7 @@ var Enquiry=(function(){
   if(QUOTE_ENDPOINT){
    var fd=new FormData();
    fd.append('subject',subject);fd.append('name',d.n);fd.append('phone',d.p);fd.append('email',d.e);fd.append('vehicle',d.v);fd.append('details',d.m);
-   files.forEach(function(p){fd.append('photos',p,p.name)});
-   return fetch(QUOTE_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error('bad');return 'email'});
+   return Captcha.post(f,fd,files,pb.err).then(function(){return 'email'});
   }
   var m=intro+'\nName: '+d.n+'\nPhone: '+d.p+(d.e?'\nEmail: '+d.e:'')+(d.v?'\nVehicle: '+d.v:'')+'\nMessage: '+d.m+(files.length?'\nPhotos: I will send '+files.length+' photo'+(files.length>1?'s':'')+' in this chat.':'');
   window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m),'_blank','noopener');
@@ -54,4 +53,60 @@ var Enquiry=(function(){
   if(!dlg.open)dlg.showModal();
  }
  return {photoBox:photoBox,send:send,popup:popup,waNote:WA_NOTE,photoHtml:PHOTO_HTML};
+})();
+
+/* ===== reCAPTCHA + email. Stays on WhatsApp until /api/enquiry reports it is fully set up ===== */
+var Captcha=(function(){
+ var key='',loaded;
+ function load(){
+  return loaded||(loaded=new Promise(function(ok,no){
+   window.onCaptchaLoad=ok;
+   var s=document.createElement('script');
+   s.src='https://www.google.com/recaptcha/api.js?onload=onCaptchaLoad&render=explicit';
+   s.onerror=no;document.head.appendChild(s);
+  }));
+ }
+ function add(form){
+  if(!key||!form||form.cap!==undefined)return;
+  var box=document.createElement('div');box.style.marginTop='14px';
+  form.insertBefore(box,form.querySelector('button[type=submit]'));
+  form.cap=null;
+  load().then(function(){form.cap=grecaptcha.render(box,{sitekey:key,size:window.innerWidth<380?'compact':'normal'})});
+ }
+ /* make photos small: Vercel rejects uploads over about 4.5MB */
+ function shrink(file){
+  return createImageBitmap(file).then(function(img){
+   var k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');
+   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+   var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+   return new Promise(function(ok){c.toBlob(function(b){ok(new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.75)});
+  }).catch(function(){return file});
+ }
+ function post(form,fd,files,err){
+  var token=form.cap!=null?grecaptcha.getResponse(form.cap):'';
+  if(!token){err('Please tick "I\'m not a robot".');return Promise.reject(new Error('captcha'))}
+  err('');
+  return Promise.all(files.map(shrink)).then(function(small){
+   if(small.reduce(function(t,p){return t+p.size},0)>4*1048576){err('These photos are too large together. Please remove some.');throw new Error('size')}
+   fd.append('g-recaptcha-response',token);
+   small.forEach(function(p){fd.append('photos',p,p.name)});
+   return fetch(QUOTE_ENDPOINT,{method:'POST',body:fd});
+  }).then(function(r){if(!r.ok)throw new Error('bad')})
+   .finally(function(){grecaptcha.reset(form.cap)});
+ }
+ function start(cfg){
+  key=cfg.siteKey;QUOTE_ENDPOINT='/api/enquiry';
+  /* Google's picture challenge hides behind a modal dialog, so open the pop-up non-modally */
+  var d=document.getElementById('svc'),css=document.createElement('style');
+  css.textContent='#svc[open]{position:fixed;inset:0;margin:auto;height:fit-content;z-index:1000;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}';
+  document.head.appendChild(css);
+  d.showModal=function(){d.show()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.close()});
+  var cf=document.getElementById('ct-form');
+  cf.querySelector('button.btn').textContent='Send Message';
+  add(cf);
+  new MutationObserver(function(){add(d.querySelector('#gq'));add(d.querySelector('#sf'))}).observe(d,{childList:true,subtree:true});
+ }
+ fetch('/api/enquiry').then(function(r){return r.json()}).then(function(c){if(c.ready)start(c)}).catch(function(){});
+ return {post:post};
 })();

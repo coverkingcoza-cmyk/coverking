@@ -78,11 +78,10 @@ function sendSpecial(e){
  var fd=new FormData();
  fd.append('subject','Special request from the Cover King website');
  ['name','phone','email','details'].forEach(function(k){fd.append(k,f[k].value.trim())});
- picks.forEach(function(p){fd.append('photos',p,p.name)});
+ fd.append('website',f.website.value);
  var go=document.getElementById('go');go.disabled=true;go.textContent='Sending…';
- fetch(QUOTE_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
-  if(!r.ok)throw new Error('bad');
+ Captcha.post(f,fd,picks,showErr).then(function(){
   view.innerHTML='<h3>Thank you!</h3><p class="lead">We’ve received your request and will get back to you with a quote soon.</p><button class="btn" id="dn">Close</button>';
   document.getElementById('dn').onclick=function(){dlg.close()};
- }).catch(function(){go.disabled=false;go.textContent='Send Request';showErr('Something went wrong sending your request. Please try again or contact us directly.')});
+ }).catch(function(e){go.disabled=false;go.textContent='Send Request';if(e.message!=='captcha'&&e.message!=='size')showErr('Something went wrong sending your request. Please try again or contact us directly.')});
 }
