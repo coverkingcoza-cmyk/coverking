@@ -3,7 +3,7 @@ import { PASS_COOKIE, SITE_KEY, gateReady, isValidPass, readCookie } from './lib
 
 export const config = {
   runtime: 'nodejs',
-  matcher: ['/((?!api/gate$).*)']
+  matcher: ['/((?!api/gate$|icons/coverking-icon\\.png$).*)']
 };
 
 const CONTINUE = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
@@ -15,6 +15,8 @@ const page = body => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Cover King - Quick check</title>
+<link rel="icon" type="image/png" href="/icons/coverking-icon.png">
+<link rel="apple-touch-icon" href="/icons/coverking-icon.png">
 <style>
   :root { --bg:#0d0d0d; --card:#ffffff; --ink:#1a1a1a; --muted:#5c5c5c; --red:#d32424; }
   * { box-sizing:border-box; }
@@ -25,7 +27,7 @@ const page = body => `<!doctype html>
   h1 { margin:0; font-size:1.5rem; }
   p { margin:0; color:var(--muted); line-height:1.5; font-size:0.95rem; }
   #msg { min-height:1.5em; color:var(--red); font-weight:600; }
-  .brand { color:var(--red); font-weight:700; letter-spacing:.12em; font-size:.8rem; text-transform:uppercase; }
+  .logo { width:88px; height:88px; display:block; }
 </style>
 </head>
 <body>
@@ -36,9 +38,9 @@ ${body}
 </html>`;
 
 const gatePage = () =>
-  page(`<span class="brand">Cover King</span>
+  page(`<img class="logo" src="/icons/coverking-icon.png" alt="Cover King" width="88" height="88">
 <h1>Quick check before you enter</h1>
-<p>Please confirm you are not a robot to continue to the website.</p>
+<p>Please confirm you&rsquo;re human to continue to Coverking.</p>
 <div class="g-recaptcha" data-sitekey=${JSON.stringify(SITE_KEY)} data-callback="ckPassed" data-expired-callback="ckExpired"></div>
 <p id="msg" role="status" aria-live="polite"></p>
 <script>
