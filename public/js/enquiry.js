@@ -128,14 +128,15 @@ var Captcha=(function(){
   gate();
   /* Google's picture challenge hides behind a modal dialog, so open the pop-up non-modally */
   var d=document.getElementById('svc'),css=document.createElement('style');
-  css.textContent='#svc[open]{position:fixed;inset:0;margin:auto;height:fit-content;z-index:1000;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}';
+  /* a non-modal dialog loses the browser's built-in scrolling, so restore it or the captcha and Send button fall off-screen */
+  css.textContent='#svc[open]{position:fixed;inset:0;margin:auto;height:fit-content;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;z-index:1000;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}';
   document.head.appendChild(css);
   d.showModal=function(){d.show()};
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open)d.close()});
   var p=document.getElementById('promo');
   function addPromo(){
    p=document.getElementById('promo');if(!p)return;
-   css.textContent+='#promo[open]{position:fixed;inset:0;margin:auto;height:fit-content;z-index:1001;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}';
+   css.textContent+='#promo[open]{position:fixed;inset:0;margin:auto;height:fit-content;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;z-index:1001;box-shadow:0 0 0 100vmax rgba(0,0,0,.65)}';
    p.showModal=function(){p.show()};
    add(p.querySelector('#pf'));
   }
