@@ -1,23 +1,23 @@
 /* Your settings: edit this file */
 /* ===== EDIT ME ===== */
 var QUOTE_ENDPOINT=''; // paste your form/mail handler URL here when the domain mail is ready (receives name, phone, email, details + photo files as multipart form data)
-/* Deposit: at least 50%, and at least 60% for Outdoor Blinds */
-var DEP_ALL='at least 50% (60% for Outdoor Blinds)';
-function depFor(id){return id==='outdoor-blinds'?'60%':'50%'}
 var WHATSAPP='27849876840'; // your WhatsApp number, international format, no + or spaces
+var DEP_ALL='at least 50% (60% for Outdoor Blinds)'; // deposit wording used where no single product is chosen
+var DEP_SPECIAL='at least 20%'; // deposit wording on the Special Request pop-up
+function depPct(id){return id==='outdoor-blinds'?60:50} // deposit % per product: 50%, Outdoor Blinds 60%
 
 /* EDIT ME: fill in your real details and social links (leave '' until ready) */
 var CONTACT={
  phone:'+27 84 987 6840',            /* e.g. '+27 12 345 6789' */
  whatsapp:'+27 84 987 6840',         /* shown as text; the WhatsApp button uses WHATSAPP above */
- email:'info@coverking.co.za',            /* shown on the Contact page */
+ email:'bow@coverking.co.za',            /* e.g. 'info@coverking.co.za' */
  address:'14228 Namhlanje St, Palm Ridge, Katlehong, 1488, South Africa',          /* e.g. '12 Main Road, Town, Province' */
  mapLink:'https://maps.app.goo.gl/dSYNCE1UaJ4DJs7c9',
  mapEmbed:'https://maps.google.com/maps?q=-26.4152498,28.1653933&z=17&output=embed',         /* Google Maps embed URL (Share > Embed a map > copy the src) */
  hours:[['Mon–Thu','07:00–16:00'],['Friday','07:00–15:00'],['Saturday','Closed'],['Sunday','Closed']]
 };
 var SOCIAL=[
- ['Facebook','<img src="icons/facebook.png" alt="">','https://www.facebook.com/afronyeleti?mibextid=ZbWKwL'],['Instagram','◎',''],['TikTok','<img src="icons/tiktok.svg" alt="">','https://www.tiktok.com/@cover.king69'],['WhatsApp','✆','https://wa.me/'+WHATSAPP],['YouTube','▶',''],['X','𝕏','']
+ ['Facebook','<img src="icons/facebook.png" alt="">','https://www.facebook.com/afronyeleti?mibextid=ZbWKwL'],['Instagram','◎',''],['TikTok','♪',''],['WhatsApp','✆','https://wa.me/'+WHATSAPP],['YouTube','▶',''],['X','𝕏','']
 ];
 
 /* ADD PHOTOS HERE: one line per photo, e.g. {s:'images/gallery/seat1.jpg',t:'Hilux seat covers'}, */
