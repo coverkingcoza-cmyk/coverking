@@ -11,9 +11,12 @@
 <style>
   .ck-reviews h2 { text-align: center; }
   .ck-reviews-intro { text-align: center; margin: 0 0 32px; }
-  .ck-reviews-list { columns: 3 280px; column-gap: 20px; }
+  .ck-reviews-list { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; }
+  .ck-reviews-list::-webkit-scrollbar { display: none; }
+  .ck-reviews-nav { display: flex; justify-content: center; gap: 12px; margin: 18px 0; }
+  .ck-reviews-nav button { min-width: 44px; height: 44px; padding: 0 14px; border-radius: 22px; border: 2px solid #c9a227; background: #fff; color: #1f1f1f; font: inherit; cursor: pointer; }
   .ck-review {
-    break-inside: avoid; margin: 0 0 20px; padding: 22px;
+    flex: 0 0 calc((100% - 40px) / 3); box-sizing: border-box; scroll-snap-align: start; margin: 0; padding: 22px;
     background: #fff; color: #1f1f1f; border-radius: 10px;
     border: 1px solid #ddd;
     outline: 2px dashed #c9a227; outline-offset: -8px; /* stitched edge */
@@ -21,6 +24,8 @@
   .ck-stars { color: #e7a700; letter-spacing: 2px; font-size: 1.1rem; }
   .ck-review blockquote { margin: 10px 0 14px; padding: 0; border: 0; line-height: 1.55; overflow-wrap: anywhere; }
   .ck-review figcaption { font-weight: 700; }
+  @media (max-width: 900px) { .ck-review { flex-basis: calc((100% - 20px) / 2); } }
+  @media (max-width: 600px) { .ck-review { flex-basis: 100%; } }
   .ck-reviews-more { text-align: center; margin: 12px 0 0; }
   .ck-reviews-more a { color: inherit; font-weight: 700; text-decoration: underline; }
 </style>
@@ -104,7 +109,7 @@
     <h2><span class="doodle">What Our Customers Say</span></h2>
     <p class="ck-reviews-intro">Reviews from our Google business page</p>
 
-    <div class="ck-reviews-list">
+    <div class="ck-reviews-list" id="ck-list" tabindex="0" aria-label="Customer reviews">
       <figure class="ck-review">
         <div class="ck-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
         <blockquote>I ordered seat covers for my pajero from Cover King. Service i teceived wss very professional and the price was very reasonable. The end product is of great quality and I would recommend Cover King to anyone looking for seat covers</blockquote>
@@ -159,6 +164,47 @@
         <figcaption>Wayne Probst</figcaption>
       </figure>
     </div>
+
+    <div class="ck-reviews-nav">
+      <button type="button" id="ck-prev" aria-label="Previous review">&#10094;</button>
+      <button type="button" id="ck-pause" aria-pressed="false">Pause</button>
+      <button type="button" id="ck-next" aria-label="Next review">&#10095;</button>
+    </div>
+
+    <script>
+    (function () {
+      var list = document.getElementById('ck-list');
+      var pause = document.getElementById('ck-pause');
+      var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var held = false;
+      function move(dir) {
+        var card = list.querySelector('.ck-review');
+        var step = card.offsetWidth + 20;
+        var max = list.scrollWidth - list.clientWidth;
+        var to = list.scrollLeft + dir * step;
+        if (dir > 0 && list.scrollLeft >= max - 5) to = 0;
+        if (dir < 0 && list.scrollLeft <= 5) to = max;
+        list.scrollTo({ left: to, behavior: 'smooth' });
+      }
+      function label() {
+        pause.textContent = paused ? 'Play' : 'Pause';
+        pause.setAttribute('aria-pressed', paused);
+      }
+      document.getElementById('ck-prev').onclick = function () { move(-1); };
+      document.getElementById('ck-next').onclick = function () { move(1); };
+      pause.onclick = function () { paused = !paused; label(); };
+      list.addEventListener('mouseenter', function () { held = true; });
+      list.addEventListener('mouseleave', function () { held = false; });
+      list.addEventListener('touchstart', function () { held = true; }, { passive: true });
+      list.addEventListener('touchend', function () { setTimeout(function () { held = false; }, 4000); });
+      list.addEventListener('focus', function () { held = true; });
+      list.addEventListener('blur', function () { held = false; });
+      label();
+      setInterval(function () {
+        if (!paused && !held && !document.hidden && list.offsetWidth) move(1);
+      }, 5000);
+    })();
+    </script>
 
     <p class="ck-reviews-more">
       <a href="https://share.google/UDoLcp4DayKEQ4VV6" target="_blank" rel="noopener">See all our reviews on Google</a>
