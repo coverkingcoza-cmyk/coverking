@@ -1,6 +1,7 @@
 /* Add photos per service: images:['images/gallery/seat1.jpg','images/gallery/seat2.jpg'] */
 var S={
 'seat-covers':{i:'💺',t:'Seat Covers',d:'Custom fitted to your exact vehicle, in premium canvas.',f:['Made for all makes and models','Oil, dust and water resistant','Machine washable','Variety of colours'],images:['images/gallery/slide-03.jpg']},
+'rooflining':{i:'🧵',t:'Rooflining Repairs',d:'Sagging roof lining stripped and re-covered.',f:['Old lining stripped out','New lining fitted','Fixes sagging roofs'],images:['images/real/roofline-before.webp','images/real/roofline-stripped.webp','images/real/roofline-after.webp']},
 'dash-covers':{i:'🚗',t:'Dash Covers',d:'Protect your dashboard from sun damage and cracking.',f:['Custom fit','Sun and UV protection','Easy to clean'],images:[]},
 'transmission-covers':{i:'⚙️',t:'Transmission Covers',d:'Neat, durable and easy to clean.',f:['Fitted to your vehicle','Hard wearing canvas','Colours to match'],images:[]},
 'centre-consoles':{i:'🛋️',t:'Centre Consoles',d:'Made to match your interior.',f:['Custom made','Added comfort and storage','Variety of colours'],images:[]},
