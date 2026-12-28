@@ -16,8 +16,8 @@
  pol.innerHTML='<h2>Privacy &amp; Cookie Policy</h2>'+
   '<h3>What you send us</h3><p>When you ask for a quote or contact us, we receive the details you give: name, phone number, email, vehicle, message and photos. We use them to reply to you and do your job.</p>'+
   '<h3>Cookies and browser storage</h3><p>Your browser remembers whether you accepted or declined cookies, whether you muted the sound, and that you passed the “I’m not a robot” check during your visit.</p>'+
-  '<h3>Other companies</h3><p>Some parts of this site are provided by others, who may set their own cookies or receive details such as your IP address: Google (reCAPTCHA and maps) and Common Ninja (website widget). Vercel hosts the site and Resend delivers form messages to our email. Some of these may process information outside South Africa. WhatsApp applies its own policy when you chat with us.</p>'+
-  '<h3>Your choices and rights</h3><p>If you choose Decline, we do not load the Google map or the Common Ninja widget. reCAPTCHA still runs because it protects our forms from spam. To change your choice, use Cookie Settings at the bottom of any page. You can delete or block cookies in your browser settings, though some features may then not work. Under POPIA you may ask to see, correct or delete your personal information, or object to our use of it. Email <a href="mailto:'+MAIL+'">'+MAIL+'</a>. You may also complain to the Information Regulator of South Africa.</p>'+
+  '<h3>Other companies</h3><p>Some parts of this site are provided by others, who may set their own cookies or receive details such as your IP address: Google (reCAPTCHA and maps). Vercel hosts the site and Resend delivers form messages to our email. Some of these may process information outside South Africa. WhatsApp applies its own policy when you chat with us.</p>'+
+  '<h3>Your choices and rights</h3><p>If you choose Decline, we do not load the Google map. reCAPTCHA still runs because it protects our forms from spam. To change your choice, use Cookie Settings at the bottom of any page. You can delete or block cookies in your browser settings, though some features may then not work. Under POPIA you may ask to see, correct or delete your personal information, or object to our use of it. Email <a href="mailto:'+MAIL+'">'+MAIL+'</a>. You may also complain to the Information Regulator of South Africa.</p>'+
   '<p><button type="button" class="btn">Close</button></p>';
  document.body.appendChild(pol);
  pol.querySelector('button').onclick=function(){pol.close()};
@@ -30,14 +30,13 @@
  if(map)map.style.display='none';
  function allow(){
   if(map){map.src=map.dataset.src;map.style.display=''}
-  var s=document.createElement('script');s.src='https://cdn.commoninja.com/sdk/latest/commonninja.js';document.head.appendChild(s);
  }
 
  var bar;
  function ask(){
   if(bar&&bar.isConnected)return;
   bar=document.createElement('div');bar.id='ck-bar';bar.setAttribute('role','region');bar.setAttribute('aria-label','Cookie notification');
-  bar.innerHTML='<div><h2>Cookie Notification</h2><p>We use cookies and similar storage to run this site, protect our forms and remember your choices. Tap “Got it” to also allow the map and other extras from outside companies. See our <button type="button" class="link">Privacy Policy</button>.</p></div><div class="ck-btns"><button type="button" id="ck-no">Decline</button><button type="button" id="ck-ok">Got it</button></div>';
+  bar.innerHTML='<div><h2>Cookie Notification</h2><p>We use cookies and similar storage to run this site, protect our forms and remember your choices. Tap “Got it” to also show the Google map. See our <button type="button" class="link">Privacy Policy</button>.</p></div><div class="ck-btns"><button type="button" id="ck-no">Decline</button><button type="button" id="ck-ok">Got it</button></div>';
   document.body.appendChild(bar);
   bar.querySelector('.link').onclick=open;
   bar.querySelector('#ck-no').onclick=function(){set('no')};
