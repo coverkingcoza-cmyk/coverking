@@ -1,6 +1,6 @@
 /* ===== Cookie notice + Privacy Policy ===== */
 (function(){
- var KEY='ck-cookies',MAIL='bow@coverking.co.za';
+ var KEY='ck-cookies',MAIL='info@coverking.co.za';
  var css=document.createElement('style');
  css.textContent=
   '#ck-bar{position:fixed;left:0;right:0;bottom:0;z-index:1500;background:var(--bg);color:var(--text);border-top:4px solid var(--accent);box-shadow:0 -6px 24px rgba(0,0,0,.2);padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:24px;align-items:center;justify-content:space-between}'+
