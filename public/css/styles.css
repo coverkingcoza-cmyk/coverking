@@ -372,3 +372,6 @@ h3 .si{width:40px;height:40px;border-radius:8px;object-fit:cover;vertical-align:
 .ph b .si{width:80px;height:80px;object-fit:cover}
 #other .card .ic:has(img[src*="/real/"]){padding:0;height:150px}
 #other .card .ic img[src*="/real/"]{width:100%;max-width:100%;height:100%;object-fit:cover;filter:none;animation:none}
+/* Services cards: photo icons fill the top of the card */
+.sv-hd .ic{height:160px;align-items:center;padding:0}
+.sv .ic .si{border-radius:0}
