@@ -125,6 +125,9 @@ var Captcha=(function(){
   if(!key||!form||form.cap!==undefined)return;
   var box=document.createElement('div');box.className='cap-box';box.style.marginTop='14px';
   form.insertBefore(box,form.querySelector('button[type=submit]'));
+  var ok=document.createElement('p');ok.className='cap-box';ok.style.cssText='margin:10px 0;font-size:.85rem;opacity:.75';
+  ok.textContent='By sending this request you agree that Cover King may reply by email and WhatsApp.';
+  form.insertBefore(ok,box);
   form.cap=null;
   load().then(function(){form.cap=grecaptcha.render(box,{sitekey:key,size:window.innerWidth<380?'compact':'normal'})});
  }
