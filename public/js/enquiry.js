@@ -52,14 +52,58 @@ var Enquiry=(function(){
   return both(f,d,pb.files(),pb.err,m);
  }
  function popup(){
-  view.innerHTML='<h3>Get A Quote</h3><p class="lead">Fill in your details, add photos if you have them, and we’ll get back to you with a quote.</p><form id="gq"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" required autocomplete="tel"></label><label>Email address (optional)<input name="e" type="email" autocomplete="email"></label><label>Vehicle make, model and year (if relevant)<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>What do you need?<textarea name="m" rows="3" required placeholder="Tell us the product, sizes, colours and anything else we should know"></textarea></label>'+PHOTO_HTML+'<label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit">Send Quote Request</button></form>';
-  var f=document.getElementById('gq'),pb=photoBox(f),btn=f.querySelector('button.btn');
+  /* Three short steps instead of one long form: 1 your details, 2 what you need, 3 check and send */
+  var TITLES=['Your details','What do you need?','Check and send'];
+  view.innerHTML='<h3>Get A Quote</h3><p class="lead">Three quick steps and we’ll get back to you with a quote.</p>'
+   +'<form id="gq" class="wiz" data-step="1" novalidate>'
+   +'<div class="wz-bar" aria-hidden="true"><i></i><i></i><i></i></div>'
+   +'<p class="wz-title" id="wz-t" tabindex="-1" aria-live="polite"></p>'
+   +'<div class="wz-step" data-n="1"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="p" type="tel" inputmode="tel" required autocomplete="tel"></label><label>Email address (optional)<input name="e" type="email" autocomplete="email"></label></div>'
+   +'<div class="wz-step" data-n="2" hidden><label>What do you need?<textarea name="m" rows="3" required placeholder="Tell us the product, sizes, colours and anything else we should know"></textarea></label><label>Vehicle make, model and year (if relevant)<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label>'+PHOTO_HTML+'</div>'
+   +'<div class="wz-step" data-n="3" hidden><button class="wz-link" type="button" data-wz="back">← Back</button><div class="wz-sum" id="wz-sum"></div><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><div class="msg err" id="wz-err" role="alert" hidden></div></div>'
+   +'<div class="wz-nav"><button class="btn ghost" type="button" data-wz="back">Back</button><button class="btn" type="button" data-wz="next">Next</button></div>'
+   +'<button class="btn" type="submit">Send Quote Request</button></form>';
+  var f=document.getElementById('gq'),pb=photoBox(f),btn=f.querySelector('button[type=submit]'),step=1;
+  var steps=f.querySelectorAll('.wz-step'),dots=f.querySelectorAll('.wz-bar i'),ttl=document.getElementById('wz-t'),werr=document.getElementById('wz-err');
+  function e3(t){werr.textContent=t||'';werr.hidden=!t}
+  var pb3={files:pb.files,err:e3,clear:pb.clear};
+  function stepOk(n){
+   var els=steps[n-1].querySelectorAll('input:not([type=file]):not([type=checkbox]),textarea');
+   for(var i=0;i<els.length;i++){if(!els[i].checkValidity()){els[i].reportValidity();return false}}
+   return true;
+  }
+  function sum(){
+   var s=document.getElementById('wz-sum');s.textContent='';
+   [['Name',f.n.value.trim()],['Phone',f.p.value.trim()],['Email',f.e.value.trim()],['Vehicle',f.v.value.trim()],['Need',f.m.value.trim()],['Photos',pb.files().length?pb.files().length+' attached':'']].forEach(function(r){
+    if(!r[1])return;var d=document.createElement('div'),b=document.createElement('b');
+    b.textContent=r[0]+': ';d.appendChild(b);d.appendChild(document.createTextNode(r[1]));s.appendChild(d);
+   });
+  }
+  function go(n){
+   step=n;f.setAttribute('data-step',n);
+   for(var i=0;i<3;i++){steps[i].hidden=(i!==n-1);dots[i].className=i<n?'on':''}
+   ttl.textContent='Step '+n+' of 3: '+TITLES[n-1];
+   if(n===3){sum();e3('')}
+   dlg.scrollTop=0;if(n>1)ttl.focus({preventScroll:true});
+  }
+  function next(){if(step<3&&stepOk(step))go(step+1)}
+  function back(){if(step>1)go(step-1)}
+  f.addEventListener('click',function(e){
+   var b=e.target.closest('[data-wz]');if(!b)return;
+   if(b.getAttribute('data-wz')==='next')next();else back();
+  });
+  go(1);
   f.onsubmit=function(e){
-   e.preventDefault();btn.disabled=true;var t=btn.textContent;btn.textContent='Sending…';
-   send(f,pb,'Hi Cover King, I would like a quote.','Quote request from the Cover King website').then(function(how){
+   e.preventDefault();
+   if(step<3){next();return} /* Enter key on a phone keyboard moves to the next step */
+   if(!stepOk(1)){go(1);return}
+   if(!stepOk(2)){go(2);return}
+   if(!f.dep.checked){e3('Please tick the box to confirm you understand the deposit.');return}
+   e3('');btn.disabled=true;var t=btn.textContent;btn.textContent='Sending…';
+   send(f,pb3,'Hi Cover King, I would like a quote.','Quote request from the Cover King website').then(function(how){
     view.innerHTML='<h3>Almost done!</h3><p class="lead">'+note(how)+'</p><button class="btn" id="dn" type="button">Close</button>';
     document.getElementById('dn').onclick=function(){dlg.close()};
-   }).catch(function(){btn.disabled=false;btn.textContent=t;pb.err('Something went wrong sending your request. Please try again or contact us directly.')});
+   }).catch(function(er){btn.disabled=false;btn.textContent=t;if(!(er&&(er.message==='captcha'||er.message==='size')))e3('Something went wrong sending your request. Please try again or contact us directly.')});
   };
   if(!dlg.open)dlg.showModal();
  }
@@ -79,7 +123,7 @@ var Captcha=(function(){
  }
  function add(form){
   if(!key||!form||form.cap!==undefined)return;
-  var box=document.createElement('div');box.style.marginTop='14px';
+  var box=document.createElement('div');box.className='cap-box';box.style.marginTop='14px';
   form.insertBefore(box,form.querySelector('button[type=submit]'));
   form.cap=null;
   load().then(function(){form.cap=grecaptcha.render(box,{sitekey:key,size:window.innerWidth<380?'compact':'normal'})});
