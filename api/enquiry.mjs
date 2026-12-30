@@ -6,6 +6,67 @@ const HOSTS = ['coverking.co.za', 'www.coverking.co.za'];
 const ready = () => Boolean(SITE && SECRET && env.RESEND_API_KEY);
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
+/* ===== Automatic replies to the customer ===== */
+const isEmail = e => /^\S+@\S+\.\S+$/.test(e);
+
+/* First name only, letters only, so nobody can put links or spam into a message sent in our name */
+const firstName = n => (n.split(/\s+/)[0] || '').replace(/[^\p{L}\p{M}'-]/gu, '').slice(0, 30) || 'there';
+
+/* 084 987 6840 -> 27849876840. Returns '' if the number does not look usable */
+function waNumber(phone) {
+  const d = phone.replace(/\D/g, '');
+  if (phone.startsWith('+')) return d.length >= 10 ? d : '';
+  if (/^0\d{9}$/.test(d)) return '27' + d.slice(1);
+  return /^27\d{9}$/.test(d) ? d : '';
+}
+
+async function send(label, url, token, body) {
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!r.ok) console.error(label + ' auto-reply failed', r.status, await r.text());
+}
+
+function emailReply(name, email) {
+  if (!isEmail(email)) return;
+  return send('Email', 'https://api.resend.com/emails', env.RESEND_API_KEY, {
+    from: env.MAIL_FROM || 'Cover King Website <website@coverking.co.za>',
+    to: email,
+    reply_to: env.MAIL_TO || 'info@coverking.co.za',
+    subject: 'We received your request - Cover King',
+    text: `Hi ${firstName(name)},
+
+Thank you for contacting Cover King. We have received your request and will get back to you soon.
+
+Please note: no work starts without a deposit of at least 50% (60% for Outdoor Blinds).
+
+Cover King
+Phone / WhatsApp: +27 84 987 6840
+Email: info@coverking.co.za
+Hours: Mon-Thu 07:00-16:00, Friday 07:00-15:00`
+  });
+}
+
+/* Stays switched off until the three WHATSAPP_ settings are added in Vercel */
+function whatsappReply(name, phone) {
+  const to = waNumber(phone);
+  const { WHATSAPP_TOKEN: token, WHATSAPP_PHONE_ID: id, WHATSAPP_TEMPLATE: template } = env;
+  if (!to || !token || !id || !template) return;
+  return send('WhatsApp', `https://graph.facebook.com/${env.WHATSAPP_API_VERSION || 'v25.0'}/${id}/messages`, token, {
+    messaging_product: 'whatsapp',
+    to,
+    type: 'template',
+    template: {
+      name: template,
+      language: { code: env.WHATSAPP_LANG || 'en' },
+      components: [{ type: 'body', parameters: [{ type: 'text', text: firstName(name) }] }]
+    }
+  });
+}
+
 export async function GET() {
   return reply(200, { ready: ready(), siteKey: SITE || '' });
 }
@@ -41,7 +102,7 @@ export async function POST(request) {
     body: JSON.stringify({
       from: env.MAIL_FROM || 'Cover King Website <website@coverking.co.za>',
       to: env.MAIL_TO || 'info@coverking.co.za',
-      reply_to: /^\S+@\S+\.\S+$/.test(email) ? email : undefined,
+      reply_to: isEmail(email) ? email : undefined,
       subject: get('subject') || 'Website enquiry',
       text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nVehicle: ${get('vehicle')}\n\n${details}`,
       attachments
@@ -51,5 +112,9 @@ export async function POST(request) {
     console.error('Resend failed', sent.status, await sent.text());
     return reply(502, { error: 'email failed' });
   }
+
+  /* Your copy has arrived. A failed auto-reply must not show the customer an error */
+  const results = await Promise.allSettled([emailReply(name, email), whatsappReply(name, phone)]);
+  results.filter(r => r.status === 'rejected').forEach(r => console.error('Auto-reply error', r.reason));
   return reply(200, { ok: true });
 }
