@@ -372,6 +372,22 @@ h3 .si{width:40px;height:40px;border-radius:8px;object-fit:cover;vertical-align:
 .ph b .si{width:80px;height:80px;object-fit:cover}
 #other .card .ic:has(img[src*="/real/"]){padding:0;height:150px}
 #other .card .ic img[src*="/real/"]{width:100%;max-width:100%;height:100%;object-fit:cover;filter:none;animation:none}
-/* Services cards: photo icons fill the top of the card */
-.sv-hd .ic{height:160px;align-items:center;padding:0}
-.sv .ic .si{border-radius:0}
+
+/* Get A Quote pop-up: three short steps */
+.wz-bar{display:flex;gap:6px;margin:0 0 10px}
+.wz-bar i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .2s}
+.wz-bar i.on{background:var(--accent)}
+.wz-title{margin:0 0 12px;font-weight:700;outline:0}
+.wz-step[hidden]{display:none}
+.wz-nav{display:flex;gap:10px;margin-top:6px}
+.wz-nav .btn{flex:1;width:auto;margin-top:14px}
+.wz-nav [data-wz=back]{flex:0 0 38%}
+#gq[data-step="1"] [data-wz=back]{display:none}
+#gq[data-step="1"] .wz-nav [data-wz=next]{flex:1 1 100%}
+#gq[data-step="3"] .wz-nav{display:none}
+#gq:not([data-step="3"]) > button[type=submit]{display:none}
+#gq:not([data-step="3"]) .cap-box{display:none}
+.wz-link{background:none;border:0;padding:4px 0;margin:0 0 8px;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.wz-sum{padding:12px 14px;margin:0 0 6px;border-radius:12px;background:var(--alt);border:1px solid var(--line);font-size:.92rem;line-height:1.5;overflow-wrap:anywhere}
+/* Quote/service pop-up must scroll inside itself on small phones (also when opened without the dark backdrop) */
+#svc{overflow-y:auto;overscroll-behavior:contain;max-height:90vh;max-height:90dvh}
