@@ -6,6 +6,16 @@ const HOSTS = ['coverking.co.za', 'www.coverking.co.za'];
 const ready = () => Boolean(SITE && SECRET && env.RESEND_API_KEY);
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
+// Only real pictures are attached, checked by their first bytes (not by the file name)
+function imageType(b) {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
+  if (b.subarray(0, 4).toString('hex') === '89504e47') return 'png';
+  if (b.subarray(0, 4).toString() === 'GIF8') return 'gif';
+  if (b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP') return 'webp';
+  if (b.subarray(4, 8).toString() === 'ftyp' && /^(hei|mif1|avif)/.test(b.subarray(8, 12).toString())) return 'heic';
+  return null;
+}
+
 export async function GET() {
   return reply(200, { ready: ready(), siteKey: SITE || '' });
 }
@@ -31,9 +41,12 @@ export async function POST(request) {
   const name = get('name'), phone = get('phone'), email = get('email'), details = get('details', 5000);
   if (!name || !phone) return reply(400, { error: 'name and phone required' });
   const photos = fd.getAll('photos').filter(p => typeof p !== 'string').slice(0, 8);
-  const attachments = await Promise.all(photos.map(async p => ({
-    filename: p.name, content: Buffer.from(await p.arrayBuffer()).toString('base64')
-  })));
+  const attachments = [];
+  for (const p of photos) {
+    const bytes = Buffer.from(await p.arrayBuffer());
+    const type = imageType(bytes);
+    if (type) attachments.push({ filename: `photo-${attachments.length + 1}.${type}`, content: bytes.toString('base64') });
+  }
 
   const sent = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -50,41 +63,6 @@ export async function POST(request) {
   if (!sent.ok) {
     console.error('Resend failed', sent.status, await sent.text());
     return reply(502, { error: 'email failed' });
-  }
-
-  /* Automatic reply to the customer (only when they gave a valid email). A failure here never blocks the enquiry. */
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    try {
-      const first = name.replace(/[\r\n]+/g, ' ').split(' ')[0];
-      const auto = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: env.MAIL_FROM || 'Cover King <website@coverking.co.za>',
-          to: email,
-          reply_to: env.MAIL_TO || 'info@coverking.co.za',
-          subject: 'We have received your request - Cover King',
-          text: [
-            `Hi ${first},`,
-            '',
-            'Thank you for contacting Cover King. We have received your request and one of our team will get back to you as soon as we can.',
-            '',
-            'Our hours: Mon-Thu 07:00-16:00, Fri 07:00-15:00. Closed weekends. If you send your request outside these hours, we will reply on the next working day.',
-            '',
-            'Please note: no work starts without a deposit of at least 50% (60% for Outdoor Blinds).',
-            '',
-            'Need us sooner? WhatsApp or call us on +27 84 987 6840.',
-            '',
-            'Kind regards',
-            'Cover King',
-            'www.coverking.co.za'
-          ].join('\n')
-        })
-      });
-      if (!auto.ok) console.error('Auto-reply failed', auto.status, await auto.text());
-    } catch (e) {
-      console.error('Auto-reply error', e);
-    }
   }
   return reply(200, { ok: true });
 }

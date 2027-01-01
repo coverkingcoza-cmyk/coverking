@@ -171,40 +171,7 @@
       <button type="button" id="ck-next" aria-label="Next review">&#10095;</button>
     </div>
 
-    <script>
-    (function () {
-      var list = document.getElementById('ck-list');
-      var pause = document.getElementById('ck-pause');
-      var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var held = false;
-      function move(dir) {
-        var card = list.querySelector('.ck-review');
-        var step = card.offsetWidth + 20;
-        var max = list.scrollWidth - list.clientWidth;
-        var to = list.scrollLeft + dir * step;
-        if (dir > 0 && list.scrollLeft >= max - 5) to = 0;
-        if (dir < 0 && list.scrollLeft <= 5) to = max;
-        list.scrollTo({ left: to, behavior: 'smooth' });
-      }
-      function label() {
-        pause.textContent = paused ? 'Play' : 'Pause';
-        pause.setAttribute('aria-pressed', paused);
-      }
-      document.getElementById('ck-prev').onclick = function () { move(-1); };
-      document.getElementById('ck-next').onclick = function () { move(1); };
-      pause.onclick = function () { paused = !paused; label(); };
-      list.addEventListener('mouseenter', function () { held = true; });
-      list.addEventListener('mouseleave', function () { held = false; });
-      list.addEventListener('touchstart', function () { held = true; }, { passive: true });
-      list.addEventListener('touchend', function () { setTimeout(function () { held = false; }, 4000); });
-      list.addEventListener('focus', function () { held = true; });
-      list.addEventListener('blur', function () { held = false; });
-      label();
-      setInterval(function () {
-        if (!paused && !held && !document.hidden && list.offsetWidth) move(1);
-      }, 5000);
-    })();
-    </script>
+
 
     <p class="ck-reviews-more">
       <a href="https://share.google/UDoLcp4DayKEQ4VV6" target="_blank" rel="noopener">See all our reviews on Google</a>
@@ -321,9 +288,9 @@
 <h2>How We Deliver</h2>
 <p class="dl-intro">Cover King ships your order with <b>PostNet</b>, <b>The Courier Guy</b> or <b>Paxi</b>. We’ll suggest the best option for your town and parcel size and confirm the cost before you order.</p>
 <div class="grid dl dl-logos">
-<div class="card"><div class="lg"><img src="images/delivery/postnet.png" alt="" onerror="this.remove()"><span>PostNet</span></div><h3>PostNet</h3><p>Nationwide courier through PostNet.</p></div>
-<div class="card"><div class="lg"><img src="images/delivery/courier-guy.png" alt="" onerror="this.remove()"><span>The Courier Guy</span></div><h3>The Courier Guy</h3><p>Door-to-door courier across South Africa.</p></div>
-<div class="card"><div class="lg"><img src="images/delivery/paxi.png" alt="" onerror="this.remove()"><span>Paxi</span></div><h3>Paxi</h3><p>An affordable option for smaller parcels, collected at a PEP store near you.</p></div>
+<div class="card"><div class="lg"><img src="images/delivery/postnet.png" alt=""><span>PostNet</span></div><h3>PostNet</h3><p>Nationwide courier through PostNet.</p></div>
+<div class="card"><div class="lg"><img src="images/delivery/courier-guy.png" alt=""><span>The Courier Guy</span></div><h3>The Courier Guy</h3><p>Door-to-door courier across South Africa.</p></div>
+<div class="card"><div class="lg"><img src="images/delivery/paxi.png" alt=""><span>Paxi</span></div><h3>Paxi</h3><p>An affordable option for smaller parcels, collected at a PEP store near you.</p></div>
 </div>
 <p class="dl-note">PostNet, The Courier Guy and Paxi are independent companies. Prices and delivery times depend on your town and the size of your order.</p>
 </div></section>
@@ -352,6 +319,7 @@
 <footer>© 2026 <b>Cover King</b>. All rights reserved. · <a href="#delivery">Delivery</a> · <a href="#contact-us">Contact Us</a></footer>
 <a class="wa-float" id="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><img src="icons/whatsapp.webp" alt=""></a>
 <dialog id="svc" aria-label="Service details"><button class="x" aria-label="Close">×</button><div class="dlg" id="view"></div></dialog>
+<script src="js/reviews.js"></script>
 <script src="js/config.js"></script>
 <script src="js/effects.js"></script>
 <script src="js/services.js"></script>

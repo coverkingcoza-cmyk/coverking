@@ -11,7 +11,7 @@
   '<div class="ct-card"><div class="ic"><img src="icons/contact-hours.png" alt=""></div><h3>OPEN HOURS</h3>'+hrs+'</div>';
  document.getElementById('ct-addr-line').innerHTML=c.address?esc(c.address)+' · <a class="val" style="color:var(--accent);font-weight:700" target="_blank" rel="noopener" href="'+esc(c.mapLink)+'">Get directions</a>':'Our address will be added here soon.';
  if(c.mapEmbed)document.getElementById('ct-map').innerHTML='<iframe data-src="'+esc(c.mapEmbed)+'" loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade"></iframe>';
- document.getElementById('ct-soc').innerHTML=SOCIAL.map(function(s){return s[2]?'<a class="soc" href="'+esc(s[2])+'" target="_blank" rel="noopener"><i aria-hidden="true">'+s[1]+'</i>'+s[0]+'</a>':'<a class="soc soon" href="#contact-us" title="Link coming soon" onclick="return false"><i aria-hidden="true">'+s[1]+'</i>'+s[0]+'</a>'}).join('');
+ document.getElementById('ct-soc').innerHTML=SOCIAL.map(function(s){return s[2]?'<a class="soc" href="'+esc(s[2])+'" target="_blank" rel="noopener"><i aria-hidden="true">'+s[1]+'</i>'+s[0]+'</a>':'<a class="soc soon" href="#contact-us" title="Link coming soon"><i aria-hidden="true">'+s[1]+'</i>'+s[0]+'</a>'}).join('');
  var cf=document.getElementById('ct-form'),cok=document.getElementById('ct-ok');
  document.getElementById('ct-pb').outerHTML=Enquiry.photoHtml;
  var cpb=Enquiry.photoBox(cf),cgo=cf.querySelector('button.btn');

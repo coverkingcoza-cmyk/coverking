@@ -28,16 +28,20 @@ function quote(mode){
  var s=S[cur],rq=mode==='request',verb=rq?'Request':'Quote';
  view.innerHTML='<button class="back" id="bk">← Back</button><h3>'+verb+': '+esc(s.t)+'</h3><p class="lead">Fill in your details and we’ll get back to you.</p><form id="qf"><label>Your name<input name="n" required></label><label>Phone number<input name="p" type="tel" required></label><label>Vehicle make, model and year<input name="v" placeholder="e.g. Toyota Hilux 2019 double cab"></label><label>Anything else?<textarea name="m" rows="3"></textarea></label><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit">Send '+verb+' via WhatsApp</button></form>';
  document.getElementById('bk').onclick=function(){detail(cur)};
- var qcap=Captcha.mount(document.getElementById('qf'));
- document.getElementById('qf').onsubmit=function(e){
-  e.preventDefault();if(!qcap.ok())return;var f=e.target;
-  var msg='Hi Cover King, I would like to '+(rq?'request: ':'get a quote for: ')+s.t+'\nName: '+f.n.value+'\nPhone: '+f.p.value+'\nVehicle: '+f.v.value+'\nNotes: '+f.m.value;
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank','noopener');qcap.reset();
+ var qf=document.getElementById('qf'),qm=document.createElement('div');
+ qm.className='msg';qm.setAttribute('role','status');qm.hidden=true;qf.appendChild(qm);
+ function say(t){qm.textContent=t||'';qm.hidden=!t}
+ qf.onsubmit=function(e){
+  e.preventDefault();say('');
+  var n=qf.n.value.trim(),p=qf.p.value.trim(),v=qf.v.value.trim(),m=qf.m.value.trim();
+  var msg='Hi Cover King, I would like to '+(rq?'request: ':'get a quote for: ')+s.t+'\nName: '+n+'\nPhone: '+p+'\nVehicle: '+v+'\nNotes: '+m;
+  Enquiry.both(qf,{subject:verb+' for '+s.t+' from the Cover King website',name:n,phone:p,vehicle:v,details:s.t+'\n'+m},[],say,msg)
+   .then(function(how){qm.innerHTML=Enquiry.note(how);qm.hidden=false}).catch(function(){});
  };
 }
 
 /* ===== Special request form ===== */
-var MAX_FILES=8,MAX_MB=10,picks=[],scap;
+var MAX_FILES=8,MAX_MB=10,picks=[];
 function special(){
  picks=[];
  view.innerHTML='<h3>Special Request</h3><p class="lead">Tell us in detail what you’re looking for and add photos if you have them. We’ll come back to you with a quote.</p><p class="dep">⚠️ <span><b>Please note:</b> no work starts without a deposit of '+DEP_ALL+'.</span></p><form id="sf" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Your name<input name="name" required autocomplete="name"></label><label>Phone / WhatsApp number<input name="phone" type="tel" required autocomplete="tel"></label><label>Email address<input name="email" type="email" required autocomplete="email"></label><label>What are you looking for?<textarea name="details" rows="5" required placeholder="Tell us about the item, vehicle or product, sizes, colours and anything else we should know"></textarea></label><label>Photos (optional)<span class="drop" id="dz"><b>+ Add photos</b><small>Up to '+MAX_FILES+' images, '+MAX_MB+'MB each</small><input type="file" id="fi" accept="image/*" multiple></span></label><div class="thumbs" id="th"></div><div class="msg err" id="er" hidden></div><label class="dep"><input type="checkbox" name="dep" required><span>I understand that <b>no work starts without a deposit of '+DEP_ALL+'</b>.</span></label><button class="btn" type="submit" id="go">Send Request</button></form>';
@@ -52,7 +56,6 @@ function special(){
   });
   fi.value='';drawThumbs();
  };
- scap=Captcha.mount(document.getElementById('sf'));
  document.getElementById('sf').onsubmit=sendSpecial;
 }
 function showErr(t){var e=document.getElementById('er');e.textContent=t;e.hidden=false}
@@ -72,16 +75,12 @@ function sendSpecial(e){
  if(!f.name.value.trim()||!f.phone.value.trim()||!f.email.value.trim()||!f.details.value.trim()){return showErr('Please fill in your name, phone, email and details.')}
  if(!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){return showErr('Please enter a valid email address.')}
  if(!f.dep.checked){return showErr('Please tick the box to confirm the deposit.')}
- if(!QUOTE_ENDPOINT){return showErr('This form is not connected to email yet. Please contact us directly for now.')}
- if(!scap.ok())return;
- var fd=new FormData();
- fd.append('subject','Special request from the Cover King website');
- ['name','phone','email','details'].forEach(function(k){fd.append(k,f[k].value.trim())});
- picks.forEach(function(p){fd.append('photos',p,p.name)});
- var go=document.getElementById('go');go.disabled=true;go.textContent='Sending…';
- fetch(QUOTE_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){
-  if(!r.ok)throw new Error('bad');
-  view.innerHTML='<h3>Thank you!</h3><p class="lead">We’ve received your request and will get back to you with a quote soon.</p><button class="btn" id="dn">Close</button>';
+ var d={subject:'Special request from the Cover King website'};
+ ['name','phone','email','details'].forEach(function(k){d[k]=f[k].value.trim()});
+ var msg='Hi Cover King, I have a special request.\nName: '+d.name+'\nPhone: '+d.phone+'\nEmail: '+d.email+'\nDetails: '+d.details;
+ var go=document.getElementById('go');go.disabled=true;go.textContent='Sending\u2026';
+ Enquiry.both(f,d,picks,showErr,msg).then(function(how){
+  view.innerHTML='<h3>Almost done!</h3><p class="lead">'+Enquiry.note(how)+'</p><button type="button" class="btn" id="dn">Close</button>';
   document.getElementById('dn').onclick=function(){dlg.close()};
- }).catch(function(){scap.reset();go.disabled=false;go.textContent='Send Request';showErr('Something went wrong sending your request. Please try again or contact us directly.')});
+ }).catch(function(){go.disabled=false;go.textContent='Send Request'});
 }
